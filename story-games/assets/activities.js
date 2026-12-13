@@ -3,6 +3,8 @@
 const config=JSON.parse(document.querySelector('#activity-config').textContent);
 const b=config.book,g=config.game,root=document.querySelector('#main');
 let pane=root.querySelector('#game'),status=root.querySelector('#status'),done=0,total=0,timers=[],voices=new Set(),ac,muted=false,holdCleanup=()=>{};
+// Games can be reached without tabbing through repeated site links.
+document.querySelector('.skip')?.setAttribute('href','#game');pane.tabIndex=-1;
 function el(tag,text,par=pane,cls){const a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;par.append(a);return a}
 function row(par=pane){return el('div','',par,'row')}
 function button(txt,fn,par=pane,cls=''){const a=el('button',txt,par,cls);a.type='button';a.addEventListener('click',()=>{unlock();fn(a)});return a}
@@ -25,16 +27,20 @@ function choices(options,correct,yes,no,after,par=pane){const r=row(par);r.class
 const notes=['C','D','E','F','G','A','B','C'];
 const whites=[60,62,64,65,67,69,71,72],blacks=[61,63,66,68,70],blackText=['C♯ / D♭','D♯ / E♭','F♯ / G♭','G♯ / A♭','A♯ / B♭'];
 function keys(fn,base=60){
- const wrap=el('div','',pane,'keys-wrap'),kb=el('div','',wrap,'keyboard');
- const control=row(wrap);control.classList.add('large-key-controls');
+ const wrap=el('div','',pane,'keys-wrap');
+ const control=row(wrap);control.classList.add('large-key-controls');const kb=el('div','',wrap,'keyboard');
  button('Larger piano keys',a=>{const large=kb.classList.toggle('large-keys');a.setAttribute('aria-pressed',String(large));a.textContent=large?'Return to piano layout':'Larger piano keys'},control);
  const getBase=()=>typeof base==='function'?base():base;
+ const blackWords=['C sharp or D flat','D sharp or E flat','F sharp or G flat','G sharp or A flat','A sharp or B flat'];
+ kb.setAttribute('role','group');
  function make(m,txt,cls,i){
   const a=button(txt,()=>{a.classList.add('active');later(180,()=>a.classList.remove('active'));fn(m-60+getBase(),cls==='white'?i:null)},kb,cls);
-  a.dataset.relative=String(m-60);return a
+  a.dataset.relative=String(m-60);a.dataset.note=cls==='white'?notes[i]:blackWords[i];return a
  }
  whites.forEach((m,i)=>make(m,notes[i],'white',i));blacks.forEach((m,i)=>{const a=make(m,blackText[i],'black',i);a.style.setProperty('--position',([1,2,4,5,6][i]*12.5)+'%')});
- kb.findNote=m=>kb.querySelector('[data-relative="'+(m-getBase())+'"]');return kb
+ kb.findNote=m=>kb.querySelector('[data-relative="'+(m-getBase())+'"]');
+ kb.refreshLabels=()=>{const baseMidi=getBase();kb.setAttribute('aria-label','Piano keyboard, from C '+(Math.floor(baseMidi/12)-1));kb.querySelectorAll('button').forEach(a=>a.setAttribute('aria-label',a.dataset.note+', octave '+(Math.floor((baseMidi+Number(a.dataset.relative))/12)-1)))};
+ kb.refreshLabels();return kb
 }
 function focusPrompt(p){p.tabIndex=-1;p.focus({preventScroll:true})}
 function lightKey(kb,m){const k=kb.findNote(m);if(k){k.classList.add('active');later(650,()=>k.classList.remove('active'))}}
@@ -117,8 +123,8 @@ const G=[
 ],
 [
 ()=>{title('Penguin pause','Demonstrate two waddles and one silent beat. Then help the penguin do it without filling the silence.');const steps=sequence('Watch the three places.',['Waddle','Waddle','Rest']);const r=row();button('Show me',()=>{pulsePlay(steps,[1,1,0],720,2);msg('The third place still takes a full beat, but makes no sound.')},r);let i=0,resting=false;mark(0,3);function move(s){if(i>=3||resting)return;const rest=i===2;if(rest!==s)return msg(rest?'Leave this beat silent. Choose Rest.':'The penguin waddles on this beat. Choose Waddle.');steps.forEach(y=>y.classList.remove('active'));steps[i].classList.add('active');if(s){resting=true;msg('Watch the silent place for one beat.');later(720,()=>{i++;resting=false;mark(3,3);steps[2].classList.remove('active');msg('Two sounds, then one full beat of silence.')});return}play(63,.09);i++;mark(i,3);msg('Now try place '+(i+1)+'.')}button('Waddle',()=>move(false),r);button('Rest (no sound)',()=>move(true),r);holdCleanup=()=>{resting=false};reset(G[1][0])},
-()=>{title('Fish on a string','Watch four steady beats. Choose four beats of sound, or two beats of sound followed by two silent beats.');const s=sequence('One steady count.',['1','2','3','4']);const r=row();let tried=new Set();function run(length){stop();tried.add(length);for(let i=0;i<4;i++)later(i*620,()=>{s.forEach(x=>x.classList.remove('active'));s[i].classList.add('active')});play(63,length*.62-.02,.05);later(2480,()=>{s.forEach(x=>x.classList.remove('active'));mark(tried.size,2);msg(length===4?'Four beats of sound. Keep the same steady count.':'Two beats of sound, then two beats of silence.')});msg('Look for when the sound stops.')}button('Sound for all four',()=>run(4),r);button('Sound for two, rest for two',()=>run(2),r);mark(0,2);reset(G[1][1])},
-()=>{title('Little-Little, Big','Keep two big, steady beats. Make two little taps during one beat and one tap during the other. Swap when you are ready.');const spots=sequence('Keep the big beats steady.',['First beat','Second beat']);const r=row();button('Show little-little, big',()=>{pulsePlay(spots,[2,1],840,2);msg('Two evenly spaced taps in the first beat; one tap in the second.')},r);button('Show big, little-little',()=>{pulsePlay(spots,[1,2],840,2);msg('One tap in the first beat; two evenly spaced taps in the second.')},r);
+()=>{title('Fish on a string','Watch four steady beats. Choose four beats of sound, or two beats of sound followed by two silent beats.');const s=sequence('One steady count.',['1','2','3','4']);const r=row();let tried=new Set();function run(length){stop();for(let i=0;i<4;i++)later(i*620,()=>{s.forEach(x=>x.classList.remove('active'));s[i].classList.add('active')});play(63,length*.62-.02,.05);later(2480,()=>{tried.add(length);s.forEach(x=>x.classList.remove('active'));mark(tried.size,2);msg(length===4?'Four beats of sound. Keep the same steady count.':'Two beats of sound, then two beats of silence.')});msg('Look for when the sound stops.')}button('Sound for all four',()=>run(4),r);button('Sound for two, rest for two',()=>run(2),r);mark(0,2);reset(G[1][1])},
+()=>{title('Little-Little, Big','Keep two big, steady beats. Make two little taps during one beat and one tap during the other. Swap when you are ready.');const spots=sequence('Keep the big beats steady.',['First beat','Second beat']);const r=row();button('Show little-little, big',()=>{pulsePlay(spots,[2,1],840,2);msg('Two evenly spaced taps in the first beat; one tap in the second.')},r);button('Show big, little-little',()=>{pulsePlay(spots,[1,2],840,2);msg('One tap in the first beat; two evenly spaced taps in the second.')},r);button('Keep a beat for me',()=>{pulsePlay(spots,[1,1],840,4);msg('Use the steady ticks as your pulse; put your two little taps inside one beat.')},r);
 let round=0,i=0,t=[0,0];const targets=[[2,1],[1,2]];const out=strip('Make the first beat.');mark(0,2);button('Tap a little step',()=>{if(round===2)return;if(t[i]>=2)return msg('Two little taps fit here. Move to the next beat.');t[i]++;play(67,.095,.047);out.textContent='Beat '+(i+1)+': '+t[i]+' tap'+(t[i]===1?'':'s')+'.'},r);button('Next beat',()=>{if(round===2)return;if(t[i]!==targets[round][i]){t[i]=0;out.textContent='Try beat '+(i+1)+' again.';return msg('Listen to the example and count how many steps fit in this beat.')}if(i===0){i=1;out.textContent='Make the second beat.';return}round++;mark(round,2);if(round===1){i=0;t=[0,0];out.textContent='Now swap: big, little-little.';msg('You made the first pattern. Try it the other way.')}else{out.textContent='Both patterns done.';msg('You matched both tap patterns. Try again with the demo to hear them on steady beats.')}},r);reset(G[1][2])},
 ()=>{title('Hold That Sound','Ask a grown-up to lift a hand whenever they like. Press and hold one sound. When you see the signal, let go. Swap roles after your go.');const r=row(),hold=button('Hold to sound',()=>{},r,'primary');hold.style.touchAction='none';let started=false,cueTimer;mark(0,1);holdCleanup=()=>{started=false;clearTimeout(cueTimer);hold.setAttribute('aria-pressed','false')};
 function start(e){if(started)return;unlock();stop();started=true;if(e.pointerId!=null)hold.setPointerCapture(e.pointerId);hold.setAttribute('aria-pressed','true');play(60,12,.056);msg('Keep the sound going. Watch your grown-up’s hand.');cueTimer=setTimeout(()=>{started=false;stop();hold.setAttribute('aria-pressed','false');msg('Take a little break. Try another round with your grown-up.')},12000)}
@@ -132,7 +138,7 @@ hold.onpointerdown=start;hold.onpointerup=end;hold.onpointercancel=end;hold.onlo
  const score=el('div','',pane,'score-column'),prompt=el('p','',pane,'strip'),ctl=row();
  const examples=[[-2,60,60],[0,64,60],[5,72,60],[9,79,72]];
  let i=0,base=60,turnPending=false;mark(0,examples.length);
- function paint(){const [pos,,octave]=examples[i];base=octave;score.textContent='';svgStaff('treble',[],[pos],score);prompt.textContent='Play the matching key. Piano starts on '+(base===60?'middle C.':'the C one octave above middle C.')}
+ function paint(){const [pos,,octave]=examples[i];base=octave;kb.refreshLabels();score.textContent='';svgStaff('treble',[],[pos],score);prompt.textContent='Play the matching key. Piano starts on '+(base===60?'middle C.':'the C one octave above middle C.')}
  const show=button('Show this key',()=>{if(i>=examples.length)return;const [,m]=examples[i];play(m,.3);lightKey(kb,m);msg('Watch the lit key, then play it yourself.')},ctl);
  const kb=keys(m=>{if(i>=examples.length||turnPending)return;play(m);if(m!==examples[i][1])return msg('Not that key yet. Find the line or space, or ask for the example.');mark(i+1,examples.length);msg('That key matches the note on the stave.');i++;if(i===examples.length){show.disabled=true;prompt.textContent='You matched all four notes.';return}turnPending=true;later(370,()=>{turnPending=false;paint();focusPrompt(prompt)})},()=>base);
  holdCleanup=()=>{if(turnPending){turnPending=false;paint()}};
@@ -207,13 +213,13 @@ const questions=[['Where does the dotted minim’s extra beat go?',['Before the 
  const r=row(),banner=strip('Start on the first C.'),score=el('div','',pane,'score-column');
  let order=[],base=60,i=0;
  function set(c,listen=true){
-  stop();i=0;base=c==='bass'?48:60;order=[...whites,...whites.slice(0,-1).reverse()].map(n=>n+base-60);
+  stop();i=0;base=c==='bass'?48:60;kb.refreshLabels();order=[...whites,...whites.slice(0,-1).reverse()].map(n=>n+base-60);
   mark(0,order.length);score.textContent='';svgStaff(c,[],c==='bass'?[3,4,5,6,7,8,9,10]:[-2,-1,0,1,2,3,4,5],score);
   banner.textContent=c==='bass'?'Bass: start on the C below middle C.':'Treble: start on middle C.';
   if(listen)line(order.slice(0,8),350)
  }
  const modes=selectButtons(['Treble','Bass'],idx=>set(idx?'bass':'treble'));r.append(...modes.children);modes.remove();r.firstChild.setAttribute('aria-pressed','true');
- keys(m=>{play(m);if(i>=order.length)return;if(m!==order[i])return msg('Follow the next white key '+(i<8?'to the right.':'to the left.'));mark(++i,order.length);banner.textContent=i===order.length?'Back home on C.':i===8?'At the high C. Head back down.':'Next footprint: '+i},()=>base);
+ const kb=keys(m=>{play(m);if(i>=order.length)return;if(m!==order[i])return msg('Follow the next white key '+(i<8?'to the right.':'to the left.'));mark(++i,order.length);banner.textContent=i===order.length?'Back home on C.':i===8?'At the high C. Head back down.':'Next footprint: '+i},()=>base);
  set('treble',false);
 },
 ()=>{title('Door match','Match each key’s signature. The same signature changes the same note letters even when the clef changes.');const data=[['treble','G major',[['♯',8]],['F major','G major'],1],['bass','F major',[['♭',2]],['F major','G major'],0],['bass','G major',[['♯',6]],['F major','G major'],1],['treble','F major',[['♭',4]],['F major','G major'],0]];let graphic;repeatSteps(4,(i,next)=>{const[c,k,t,o,q]=data[i];graphic?.remove();graphic=svgStaff(c,t);const p=el('div');choices(o,q,k==='G major'?'G major uses F-sharp.':'F major uses B-flat.','Count the sign, then look at its shape and position.',()=>{line(k==='G major'?[64,66,67]:[69,70,72],390);p.remove();next()},p)});reset(G[4][2])},
@@ -257,21 +263,54 @@ keys(m=>{play(m);if(i>=3)return;if(m!==a[i])return msg(i<2?'The natural still ma
  const staff=el('div','',pane,'score-column'),modes=row(),prompt=el('p','',pane,'strip');
  let base=60,clef='treble',set=[62];const rootPos={treble:-1,bass:4},target=()=>[62,66,69].map(m=>m+base-60);
  function paint(){
-  staff.textContent='';svgStaff(clef,keysig('D',clef),set.map((x,j)=>({pos:rootPos[clef]+j*2,x:130,active:j>0})),staff,{label:clef+' clef; D major; stacked notes: '+(['D','F-sharp','A'].slice(0,set.length).join(', '))});
+  kb.refreshLabels();staff.textContent='';svgStaff(clef,keysig('D',clef),set.map((x,j)=>({pos:rootPos[clef]+j*2,x:130,active:j>0})),staff,{label:clef+' clef; D major; stacked notes: '+(['D','F-sharp','A'].slice(0,set.length).join(', '))});
   prompt.textContent='Home chord: '+['D','F♯','A'].slice(0,set.length).join(' · ');
   mark(set.length,3)
  }
  function change(c){stop();clef=c;base=c==='bass'?48:60;set=[target()[0]];paint();msg('Now build the same chord in '+c+' clef.')}
  const sw=selectButtons(['Treble clef','Bass clef'],i=>change(i?'bass':'treble'));modes.append(...sw.children);sw.remove();modes.firstChild.setAttribute('aria-pressed','true');
- keys(m=>{if(set.includes(m))return msg('That note is already in the chord.');if(m!==target()[set.length])return msg(set.length===1?'Count from D to the third, then remember the key signature.':'Now find the fifth letter above D, counting D as one.');play(m);set.push(m);paint();if(set.length===3)msg('D, F-sharp and A, with D lowest. You made the home chord!')},()=>base);
+ const kb=keys(m=>{if(set.includes(m))return msg('That note is already in the chord.');if(m!==target()[set.length])return msg(set.length===1?'Count from D to the third, then remember the key signature.':'Now find the fifth letter above D, counting D as one.');play(m);set.push(m);paint();if(set.length===3)msg('D, F-sharp and A, with D lowest. You made the home chord!')},()=>base);
  button('Hear my chord',()=>{if(set.length!==3)return msg('Choose the third and fifth first.');stop();set.forEach(n=>play(n,.62,.033))});
  paint();
 },
 ()=>{title('Finish the tune','Find the bar with all three home-chord pitches: G, B and D. Then hear the ending chord.');const tune=[[55,57,55],[59,57,55],[62,59,55],[57,54,55]],labels=['G A G','B A G','D B G','A F♯ G'];const r=row();labels.forEach((s,i)=>button('Hear bar '+(i+1)+' · '+s,()=>line(tune[i],330),r));mark(0,1);choices(['Bar 1','Bar 2','Bar 3','Bar 4'],2,'Bar 3 has D, B and G. Now hear the same pitches stacked G–B–D.', 'Look again for a bar with all three different home-chord notes.',()=>{mark(1,1);stop();[55,59,62].forEach(n=>play(n,.65,.034))});reset(G[5][3])}
 ],
 [
-()=>{title('Bring the sound down','Play two four-note patterns. Choose which marking should close the sequence after it gets louder.');const r=row();function swell(f){stop();f.forEach((v,i)=>later(i*430,()=>play(60,.25,v)))}button('Hear < opening',()=>swell([.025,.04,.06,.089]),r);button('Hear > closing',()=>swell([.089,.06,.04,.025]),r);mark(0,1);choices(['< crescendo','> diminuendo'],1,'Yes. Diminuendo means gradually quieter.','That marking opens up and means gradually louder.',()=>{mark(1,1);swell([.089,.06,.04,.025])});reset(G[6][0])},
-()=>{title('Back to the first pace','Listen to four evenly spaced notes, a gradual slowing, then a return to the original pace. Choose when “a tempo” applies.');button('Hear all three parts',()=>{stop();[0,420,840,1260,1680,2190,2790,3490,4240,4660,5080,5500].forEach(t=>later(t,()=>play(64,.13)));msg('Listen for when the original tapping space returns.')});mark(0,1);choices(['Before any change','During gradual slowing','When the original pace returns'],2,'Right. A tempo brings back the previous pace.','A tempo is a return, not the original speed word or the instruction to slow down.',()=>mark(1,1));reset(G[6][1])},
+()=>{
+ title('Bring the sound down','Hear both hairpins. Choose the closing mark, then make the same piano note grow and fade yourself.');
+ const demos=row();
+ function swell(f){stop();f.forEach((v,i)=>later(i*430,()=>play(60,.25,v)))}
+ button('Hear < opening',()=>swell([.025,.04,.06,.089]),demos);
+ button('Hear > closing',()=>swell([.089,.06,.04,.025]),demos);
+ mark(0,1);
+ choices(['< crescendo','> diminuendo'],1,'Yes. Diminuendo means gradually quieter.','That marking opens up and means gradually louder.',()=>{mark(1,1);swell([.089,.06,.04,.025])});
+ const playArea=el('section','',pane,'guided-play');
+ el('h2','Make the moon rise and fall',playArea);
+ el('p','Pick a level, then play the same C. Go one step at a time towards stronger, then reverse. Keep the device volume comfortable.',playArea);
+ let level=0;const r=row(playArea),levels=['Very quiet','Quiet','A little stronger','Stronger'];
+ const chosen=el('p','Selected: Very quiet.',playArea,'strip');
+ levels.map((x,i)=>button(x,a=>{level=i;r.querySelectorAll('button').forEach((k,j)=>k.setAttribute('aria-pressed',String(j===i)));chosen.textContent='Selected: '+x+'.';msg('Play the moon note.')},r)).forEach((k,i)=>k.setAttribute('aria-pressed',String(i===0)));
+ button('Play my moon note · C',()=>{stop();play(60,.31,[.018,.033,.052,.075][level]);msg('The pitch stayed the same. Can you choose the next level?')},playArea,'primary');
+},
+()=>{
+ title('Back to the first pace','Hear the steady pace, a gradual slowing, and a return. Then give the signal yourself in the curtain game.');
+ button('Hear all three parts',()=>{stop();[0,420,840,1260,1680,2190,2790,3490,4240,4660,5080,5500].forEach(t=>later(t,()=>play(64,.13)));msg('Listen for when the original tapping space returns.')});
+ mark(0,1);choices(['Before any change','During gradual slowing','When the original pace returns'],2,'Right. A tempo brings back the previous pace.','A tempo is a return, not the original speed word or the instruction to slow down.',()=>mark(1,1));
+ const playArea=el('section','',pane,'guided-play');
+ el('h2','Give the curtain cue',playArea);el('p','Listen to the first pace. As it slows down, get ready to lift the blue card. The music waits for your signal.',playArea);
+ const visual=el('p','Ready to start the curtain.',playArea,'strip'), r=row(playArea);
+ visual.setAttribute('aria-live','polite');
+ const start=button('Start the curtain music',()=>{
+  stop();visual.textContent='The first pace: four even taps.'; cue.disabled=true;
+  [0,420,840,1260,1680,2190,2790,3490].forEach((t,i)=>later(t,()=>{if(i===4)visual.textContent='The music is slowing down.';play(64,.13)}));
+  later(4200,()=>{visual.textContent='Now you can lift the blue card.';cue.disabled=false})
+ },r);
+ const cue=button('Lift the blue card',()=>{
+  stop();visual.textContent='A tempo: the first pace is back.';focusPrompt(visual);
+  [0,420,840,1260].forEach(t=>later(t,()=>play(64,.13)));
+ },r,'primary blue-cue');cue.disabled=true;
+ holdCleanup=()=>{cue.disabled=true;visual.textContent='Ready to start the curtain.'}
+},
 ()=>{
  title('Give the tune a voice','Listen to short, joined and tied sounds. Pick the musical marks, then play the little sounds yourself.');
  const demos=row();

@@ -93,3 +93,6 @@ button.active,.pulse.active{outline:3px solid #32785f;outline-offset:-3px;backgr
 .guided-play{margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--line)}
 .guided-play h2{font-size:1.1rem}
 @media(max-width:340px){.exercise .step{padding:.3rem}.exercise .tool>.row{gap:.35rem}.exercise .strip{margin-bottom:.45rem}}
+.guided-play .blue-cue{background:#235776;color:#fff;border-color:#235776}
+.guided-play .blue-cue:disabled{background:#dfeaf0;color:#294859;border-color:#a3b5bf}
+.keys-wrap .large-key-controls{margin-bottom:.15rem}
