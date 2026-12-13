@@ -1,0 +1,226 @@
+[
+  {
+    "book": 1,
+    "game": 1,
+    "page": 7,
+    "path": "/music-stories/zoo/elephant/",
+    "label": "01.01",
+    "title": "An elephant indoors"
+  },
+  {
+    "book": 1,
+    "game": 2,
+    "page": 11,
+    "path": "/music-stories/zoo/quiet-mouse/",
+    "label": "01.02",
+    "title": "Quiet or very quiet?"
+  },
+  {
+    "book": 1,
+    "game": 3,
+    "page": 15,
+    "path": "/music-stories/zoo/tunnel/",
+    "label": "01.03",
+    "title": "Slow for the tunnel"
+  },
+  {
+    "book": 1,
+    "game": 4,
+    "page": 19,
+    "path": "/music-stories/zoo/sound-story/",
+    "label": "01.04",
+    "title": "Make a zoo sound-story"
+  },
+  {
+    "book": 2,
+    "game": 1,
+    "page": 7,
+    "path": "/music-stories/penguin/pause/",
+    "label": "02.01",
+    "title": "Penguin Pause"
+  },
+  {
+    "book": 2,
+    "game": 2,
+    "page": 11,
+    "path": "/music-stories/penguin/fish-string/",
+    "label": "02.02",
+    "title": "Fish on a string"
+  },
+  {
+    "book": 2,
+    "game": 3,
+    "page": 15,
+    "path": "/music-stories/penguin/little-big/",
+    "label": "02.03",
+    "title": "Little-little, big"
+  },
+  {
+    "book": 2,
+    "game": 4,
+    "page": 19,
+    "path": "/music-stories/penguin/hold/",
+    "label": "02.04",
+    "title": "Hold that sound"
+  },
+  {
+    "book": 3,
+    "game": 1,
+    "page": 7,
+    "path": "/music-stories/lost-note/another-c/",
+    "label": "03.01",
+    "title": "Find another C"
+  },
+  {
+    "book": 3,
+    "game": 2,
+    "page": 11,
+    "path": "/music-stories/lost-note/bea-clue/",
+    "label": "03.02",
+    "title": "Follow Bea’s clue"
+  },
+  {
+    "book": 3,
+    "game": 3,
+    "page": 15,
+    "path": "/music-stories/lost-note/middle-c/",
+    "label": "03.03",
+    "title": "Meet at middle C"
+  },
+  {
+    "book": 3,
+    "game": 4,
+    "page": 19,
+    "path": "/music-stories/lost-note/last-line/",
+    "label": "03.04",
+    "title": "Fix the last line"
+  },
+  {
+    "book": 4,
+    "game": 1,
+    "page": 7,
+    "path": "/music-stories/kite/kite-tail/",
+    "label": "04.01",
+    "title": "Kite tail"
+  },
+  {
+    "book": 4,
+    "game": 2,
+    "page": 11,
+    "path": "/music-stories/kite/pack-bar/",
+    "label": "04.02",
+    "title": "Pack a bar"
+  },
+  {
+    "book": 4,
+    "game": 3,
+    "page": 15,
+    "path": "/music-stories/kite/add-dot/",
+    "label": "04.03",
+    "title": "Give it a dot"
+  },
+  {
+    "book": 4,
+    "game": 4,
+    "page": 19,
+    "path": "/music-stories/kite/kite-show/",
+    "label": "04.04",
+    "title": "Play the kite show"
+  },
+  {
+    "book": 5,
+    "game": 1,
+    "page": 7,
+    "path": "/music-stories/four-ways/footsteps/",
+    "label": "05.01",
+    "title": "Footstep builder"
+  },
+  {
+    "book": 5,
+    "game": 2,
+    "page": 11,
+    "path": "/music-stories/four-ways/there-back/",
+    "label": "05.02",
+    "title": "There and back"
+  },
+  {
+    "book": 5,
+    "game": 3,
+    "page": 15,
+    "path": "/music-stories/four-ways/doors/",
+    "label": "05.03",
+    "title": "Door match"
+  },
+  {
+    "book": 5,
+    "game": 4,
+    "page": 19,
+    "path": "/music-stories/four-ways/fix-sign/",
+    "label": "05.04",
+    "title": "Fix the sign"
+  },
+  {
+    "book": 6,
+    "game": 1,
+    "page": 7,
+    "path": "/music-stories/home-chord/count-jump/",
+    "label": "06.01",
+    "title": "Count the jump"
+  },
+  {
+    "book": 6,
+    "game": 2,
+    "page": 11,
+    "path": "/music-stories/home-chord/far-key/",
+    "label": "06.02",
+    "title": "Find the far key"
+  },
+  {
+    "book": 6,
+    "game": 3,
+    "page": 15,
+    "path": "/music-stories/home-chord/ending/",
+    "label": "06.03",
+    "title": "Build the ending"
+  },
+  {
+    "book": 6,
+    "game": 4,
+    "page": 19,
+    "path": "/music-stories/home-chord/finish-tune/",
+    "label": "06.04",
+    "title": "Finish the tune"
+  },
+  {
+    "book": 7,
+    "game": 1,
+    "page": 7,
+    "path": "/music-stories/curtain/moon-rise/",
+    "label": "07.01",
+    "title": "Moon rise"
+  },
+  {
+    "book": 7,
+    "game": 2,
+    "page": 11,
+    "path": "/music-stories/curtain/curtain-cue/",
+    "label": "07.02",
+    "title": "Curtain cue"
+  },
+  {
+    "book": 7,
+    "game": 3,
+    "page": 15,
+    "path": "/music-stories/curtain/footsteps-glide/",
+    "label": "07.03",
+    "title": "Footsteps or glide"
+  },
+  {
+    "book": 7,
+    "game": 4,
+    "page": 19,
+    "path": "/music-stories/curtain/show-route/",
+    "label": "07.04",
+    "title": "Show route"
+  }
+]
