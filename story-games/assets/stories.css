@@ -78,3 +78,18 @@ button.active,.pulse.active{outline:3px solid #32785f;outline-offset:-3px;backgr
 @media(max-width:340px){.black{width:27px;font-size:.62rem}.black,.white{padding-inline:0}.activity-title{grid-template-columns:1fr 4.2rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 @media(min-width:601px){.dual-staves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;max-width:48rem}.dual-staves .staff{width:100%}}
+
+/* Keep staff, control feedback and small-screen playing comfortably in view. */
+.score-column{padding:.25rem .5rem;margin:.65rem 0;border:1px solid var(--line);border-radius:.7rem;background:#fffdf6;max-width:36rem}
+.score-column .staff{width:100%;max-width:100%;margin:.1rem 0}
+.keys-wrap{max-width:34rem}
+.keys-wrap .large-key-controls{margin:.25rem 0 .7rem}
+.keys-wrap .keyboard.large-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:.35rem;margin-bottom:.35rem}
+.keyboard.large-keys .white,.keyboard.large-keys .black{min-height:48px;margin:0;padding:.2rem .35rem;position:static;width:auto;transform:none;border-radius:.55rem;display:grid;align-items:center;justify-items:center}
+.keyboard.large-keys .black{font-size:.8rem}
+.notation-options{align-items:stretch}
+.notation-option{width:min(100%,12rem);max-width:100%;border:1px solid var(--line);background:#fffdf6;text-align:left}
+.notation-option .staff{width:100%;margin:0}
+.guided-play{margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--line)}
+.guided-play h2{font-size:1.1rem}
+@media(max-width:340px){.exercise .step{padding:.3rem}.exercise .tool>.row{gap:.35rem}.exercise .strip{margin-bottom:.45rem}}
