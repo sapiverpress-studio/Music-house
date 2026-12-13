@@ -7,7 +7,13 @@
   ];
   const state = {mode:'free',target:null,pair:null,selected:[]};
   const heldPointers = new Map(), activePointers = new Set(), sustained = new Set();
-  const rangeMedia = window.matchMedia?.('(orientation: landscape), (min-width: 900px)');
+  let rangeHost = window;
+  // The frame height changes to fit the keys. Use the actual device orientation,
+  // not the frame’s aspect ratio, to keep that resize from changing the key count.
+  if (document.documentElement.dataset.zooPiano && window.parent !== window) {
+    try { if (window.parent.location.origin === location.origin) rangeHost = window.parent; } catch {}
+  }
+  const rangeMedia = rangeHost.matchMedia?.(rangeHost === window ? '(orientation: landscape), (min-width: 900px)' : '(orientation: landscape) and (min-width: 600px), (min-width: 900px)');
   let noteSerial=0, renderedExpanded=null;
 
   let audioCtx=null, masterGain=null, limiter=null;

@@ -77,38 +77,39 @@
   function connectPiano(){
     const target=$('piano-embed'), button=$('launch-piano');
     if(!target || !button) return;
-    let iframe;
+    let iframe, observer;
+    const scrollToKeys=()=>target.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});
     button.addEventListener('click',()=>{
-      if (iframe) {iframe.focus(); target.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});return;}
+      if (iframe) {
+        iframe.focus();
+        scrollToKeys();
+        return;
+      }
+      const volume=['p05','p07','p09'].includes(cfg.id);
       iframe=document.createElement('iframe');
       iframe.title='Hen and Bea’s interactive Music House piano';
-      iframe.src='/keyboard/';
+      iframe.src='/keyboard/?zoo='+(volume?'volume':'piano');
       iframe.addEventListener('load',()=>{
         try{
-          const d=iframe.contentDocument;
-          if(!d?.querySelector('#interactiveKeyboard')) return;
-          const s=d.createElement('style');
-          const volume=['p05','p07','p09'].includes(cfg.id);
-          // Scoped to this game’s frame. The normal piano keeps its full page, tabs and controls.
-          s.textContent=`
-            .site-header,.page-hero,.keyboard-section ~ .section,footer,.keyboard-game-controls,.keyboard-help,.keyboard-mode-tabs,.volume-note,.piano-fullscreen-button{display:none!important}
-            ${volume?'':' .volume-control{display:none!important}'}
-            body{margin:0!important;background:#faf0e0!important}
-            .keyboard-section{width:100%!important;max-width:none!important;padding:6px!important;margin:0!important}
-            .keyboard-card{margin:0!important;padding:0!important;max-width:none!important;border:0!important;box-shadow:none!important;background:none!important}
-            .piano-console{margin:0!important}
-          `;
-          d.head.append(s);
-          const scene=d.querySelector('.keyboard-section');
-          const size=()=>{iframe.style.height=Math.max(225,(scene?.getBoundingClientRect().height || 330)+10)+'px';};
-          if(typeof ResizeObserver==='function' && scene) new ResizeObserver(size).observe(scene);
+          const scene=iframe.contentDocument?.querySelector('.keyboard-section');
+          if (!scene) return;
+          const size=()=>{
+            const height=Math.ceil(scene.getBoundingClientRect().height)+2;
+            if (height>2 && iframe.style.height!==height+'px') iframe.style.height=height+'px';
+          };
+          if(typeof ResizeObserver==='function') {
+            observer=new ResizeObserver(size);
+            observer.observe(scene);
+          }
           size();
-        }catch{/* If the piano cannot be framed, the Full piano link is always present. */}
-        target.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});
+        }catch{/* Full piano remains available if embedding is unavailable. */}
+        scrollToKeys();
       },{once:true});
       target.append(iframe);
+      button.setAttribute('aria-expanded','true');
       button.textContent='Go to the piano';
     });
+    window.addEventListener('pagehide',event=>{if (!event.persisted) observer?.disconnect();});
   }
   function connectSequence(){
     const groups=cfg.groups;

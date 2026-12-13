@@ -1,0 +1,21 @@
+/* Only the inline practice keyboard; standalone Music House controls stay unchanged. */
+html[data-zoo-piano] body {margin:0;background:#faf0e0}
+html[data-zoo-piano] :is(.site-header,.page-hero,.keyboard-section ~ .section,footer,
+  .keyboard-game-controls,.keyboard-help,.keyboard-mode-tabs,.volume-note,
+  .piano-fullscreen-button,.piano-model,.sustain-control small) {display:none!important}
+html[data-zoo-piano="piano"] .volume-control {display:none!important}
+html[data-zoo-piano] .keyboard-section {width:100%;max-width:none;margin:0!important;padding:4px!important}
+html[data-zoo-piano] .keyboard-card {margin:0;padding:0;max-width:none;border:0;box-shadow:none;background:transparent}
+html[data-zoo-piano] .piano-console {margin:0;max-width:none;padding:10px;border-radius:12px}
+html[data-zoo-piano] .piano-console-head {padding:0 2px 5px;font-size:.84rem}
+html[data-zoo-piano] .keyboard-controls {margin:4px 0 6px;gap:4px 14px;grid-template-columns:minmax(0,1fr)}
+html[data-zoo-piano] .sustain-control {min-height:44px;font-size:.86rem;gap:7px;margin:0}
+html[data-zoo-piano] .volume-control {margin:0;font-size:.85rem;gap:0 6px}
+html[data-zoo-piano] .volume-control input {min-height:34px;margin:0}
+html[data-zoo-piano] .interactive-keyboard {height:clamp(126px,26vw,220px)}
+html[data-zoo-piano] .keyboard-feedback {font-size:.82rem;margin:5px 0 0;min-height:1.5em}
+html[data-zoo-piano] .volume-control strong {grid-area:1/1}
+html[data-zoo-piano] .volume-control #keyboardVolumeValue {grid-area:1/2;white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-zoo-piano] .volume-control input {grid-area:2/1/3/-1}
+html[data-zoo-piano="volume"] .sustain-control {display:none}
+html[data-zoo-piano="volume"] .keyboard-controls {grid-template-columns:minmax(0,1fr)}

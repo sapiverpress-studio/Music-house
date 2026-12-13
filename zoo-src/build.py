@@ -107,7 +107,7 @@ def piano(d):
     cap=(f'<span class="key-sequence"><strong>{seq}</strong> <span aria-hidden="true">·</span> <span>{h(" → ".join(notes))}</span></span>' if d['id'] not in ('p27','p31','e11','e12') else '<span class="key-sequence"><strong>'+seq+'</strong> <span aria-hidden="true">·</span> Find the two marked white keys.</span>')
     diagram=f'<div class="piano-guide"><div class="piano-diagram" role="img" aria-label="One group of white and black piano keys. The {h(" and ".join(sorted(active)))} keys are marked.">'+''.join(f'<span class="white-key{ " marked" if x in active else "" }{ " high-key" if x=="G" and set(active)==set(("C","G")) else "" }">{ "<i></i>" if x in active else "" }</span>' for x in 'CDEFGAB')+''.join(f'<span class="black-key" style="--x:{x}"></span>' for x in (1,2,4,5,6))+f'</div>{cap}</div>'
  label='Open the piano here'
- return f'''{diagram}<div id="piano-embed" class="piano-embed"></div><div class="actions"><button class="button primary" id="launch-piano" type="button">{label}</button><a class="button ghost" href="/keyboard/">Full piano <span aria-hidden="true">↗</span></a></div><p class="quiet">Use Free play. Turn your phone sideways for more keys.</p>'''
+ return f'''{diagram}<div class="actions piano-actions"><button class="button primary" id="launch-piano" type="button" aria-controls="piano-embed" aria-expanded="false">{label}</button><a class="button ghost" href="/keyboard/">Full piano <span aria-hidden="true">↗</span></a></div><div id="piano-embed" class="piano-embed"></div><p class="quiet">Use Free play. Turn your phone sideways for more keys.</p>'''
 def interactive(d):
  config=d['settings'] or {}
  if d['mode']=='piano': return piano(d)

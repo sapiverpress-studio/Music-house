@@ -1,4 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4ead5"><title>Music House Keyboard — Hen & Bea's Music House</title><link rel="stylesheet" href="../styles.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4ead5"><title>Music House Keyboard — Hen & Bea's Music House</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../zoo/assets/piano-embed.css"><script>
+  if (window.parent !== window) {
+    const zooPane = new URLSearchParams(location.search).get('zoo');
+    if (zooPane === 'volume' || zooPane === 'piano') document.documentElement.dataset.zooPiano = zooPane;
+  }
+</script></head>
 <body data-page="keyboard" data-base="../"><header class="site-header">
   <a class="brand" href="../index.html" aria-label="Hen and Bea's Music House home"><span class="brand-mark">♫</span><span>Hen & Bea's Music House</span></a>
   <nav aria-label="Main navigation"><a data-nav="home" href="../index.html">Home</a><a data-nav="explore" href="../explore.html">Explore</a><a data-nav="keyboard" href="./">Keyboard</a><a data-nav="maker" href="../music-maker.html">Music Maker</a><a data-nav="grownups" href="../grownups.html">Grown-ups</a></nav>
