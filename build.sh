@@ -7,6 +7,8 @@ mkdir -p dist/assets/art
 # Copy HTML source.
 cp index.html explore.html grownups.html music-maker.html dist/
 cp -R lessons keyboard dist/
+python3 zoo-src/build.py dist/zoo
+python3 zoo-src/verify.py dist
 
 # Reconstruct larger static assets from Git-friendly source chunks.
 cat src-chunks/app.js.part* > dist/app.js
