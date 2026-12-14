@@ -2,7 +2,7 @@
 'use strict';
 const config=JSON.parse(document.querySelector('#activity-config').textContent);
 const b=config.book,g=config.game,root=document.querySelector('#main');
-let pane=root.querySelector('#game'),status=root.querySelector('#status'),done=0,total=0,timers=[],voices=new Set(),ac,muted=false,holdCleanup=()=>{};
+let pane=root.querySelector('#game'),status=root.querySelector('#status'),done=0,total=0,timers=[],voices=new Set(),ac,lessonGain,muted=false,holdCleanup=()=>{};
 // Games can be reached without tabbing through repeated site links.
 document.querySelector('.skip')?.setAttribute('href','#game');pane.tabIndex=-1;
 function el(tag,text,par=pane,cls){const a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;par.append(a);return a}
@@ -11,8 +11,23 @@ function button(txt,fn,par=pane,cls=''){const a=el('button',txt,par,cls);a.type=
 function msg(s){status.textContent=s}
 function mark(n,t){done=Math.min(n,t);total=t; document.querySelector('.progress').textContent='Progress: '+done+' of '+total; if(done===t&&t>0)doneSet()}
 function doneSet(){try{localStorage.setItem('hb-story-'+b+'-'+g,'1')}catch{}}
-function unlock(){if(muted)return;try{ac ||= new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch{}}
-function play(midi=60,d=.24,amp=.045){if(!ac||muted)return;const o=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=440*2**((midi-69)/12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(Math.min(.13,amp),t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gain).connect(ac.destination);voices.add(o);o.onended=()=>voices.delete(o);o.start(t);o.stop(t+d+.01)}
+// Lift the whole lesson mix so soft examples stay audible without changing
+// their relative dynamics. Compress only unusually loud overlapping sounds.
+function unlock(){
+ if(muted)return;
+ try{
+  if(!ac){
+   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+   const context=new Audio(),gain=context.createGain(),guard=context.createDynamicsCompressor();
+   gain.gain.value=3;guard.threshold.value=-4;guard.knee.value=0;guard.ratio.value=20;
+   guard.attack.value=.001;guard.release.value=.12;
+   gain.connect(guard).connect(context.destination);
+   lessonGain=gain;ac=context;
+  }
+  if(ac.state==='suspended')ac.resume().catch(()=>{});
+ }catch{}
+}
+function play(midi=60,d=.24,amp=.045){if(!ac||muted)return;const o=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=440*2**((midi-69)/12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(Math.min(.13,amp),t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gain).connect(lessonGain);voices.add(o);o.onended=()=>voices.delete(o);o.start(t);o.stop(t+d+.01)}
 function later(t,f){timers.push(setTimeout(f,t))}
 function stop(){holdCleanup();timers.splice(0).forEach(clearTimeout);for(const o of voices){try{o.stop()}catch{}}voices.clear();pane?.querySelectorAll('.active').forEach(a=>a.classList.remove('active'))}
 function line(seq,ms=480){stop();seq.forEach((note,i)=>{if(note!==null)later(i*ms,()=>play(note,.23))})}
@@ -96,7 +111,7 @@ function heldTone(midi,amp=.045){
  unlock();if(muted||!ac)return ()=>{};
  const o=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime;
  o.frequency.value=440*2**((midi-69)/12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(amp,t+.018);
- o.connect(gain).connect(ac.destination);voices.add(o);o.onended=()=>voices.delete(o);o.start(t);
+ o.connect(gain).connect(lessonGain);voices.add(o);o.onended=()=>voices.delete(o);o.start(t);
  let ended=false;return ()=>{if(ended)return;ended=true;const now=ac.currentTime;try{gain.gain.exponentialRampToValueAtTime(.0001,now+.035);o.stop(now+.045)}catch{}}
 }
 function holdButton(label,onStart,onEnd,par=pane){
