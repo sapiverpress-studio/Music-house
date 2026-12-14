@@ -2,7 +2,7 @@
 'use strict';
 const config=JSON.parse(document.querySelector('#activity-config').textContent);
 const b=config.book,g=config.game,root=document.querySelector('#main');
-let pane=root.querySelector('#game'),status=root.querySelector('#status'),done=0,total=0,timers=[],voices=new Set(),ac,lessonGain,muted=false,holdCleanup=()=>{};
+let pane=root.querySelector('#game'),status=root.querySelector('#status'),done=0,total=0,timers=[],voices=new Set(),ac,lessonGain,dynamicsWave,dynamicsVoice,muted=false,holdCleanup=()=>{};
 // Games can be reached without tabbing through repeated site links.
 document.querySelector('.skip')?.setAttribute('href','#game');pane.tabIndex=-1;
 function el(tag,text,par=pane,cls){const a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;par.append(a);return a}
@@ -28,6 +28,22 @@ function unlock(){
  }catch{}
 }
 function play(midi=60,d=.24,amp=.045){if(!ac||muted)return;const o=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=440*2**((midi-69)/12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(Math.min(.13,amp),t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gain).connect(lessonGain);voices.add(o);o.onended=()=>voices.delete(o);o.start(t);o.stop(t+d+.01)}
+// The same bright, sustained note at each dynamics setting. On small
+// speakers its upper harmonics still carry when the fundamental is weak.
+function playDynamicsKey(midi,amp){
+ if(!ac||muted)return;
+ dynamicsWave ||= ac.createPeriodicWave(new Float32Array(5),Float32Array.of(0,.55,.9,.54,.20));
+ const o=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime;
+ if(dynamicsVoice){const prev=dynamicsVoice;prev.gain.gain.cancelScheduledValues(t);prev.gain.gain.setTargetAtTime(0,t,.005);prev.o.stop(t+.025)}
+ dynamicsVoice={o,gain};
+ o.setPeriodicWave(dynamicsWave);o.frequency.value=440*2**((midi-69)/12);
+ gain.gain.setValueAtTime(0,t);
+ gain.gain.linearRampToValueAtTime(amp,t+.035);
+ gain.gain.linearRampToValueAtTime(amp*.82,t+.23);
+ gain.gain.exponentialRampToValueAtTime(.0001,t+.43);
+ o.connect(gain).connect(lessonGain);voices.add(o);o.onended=()=>{voices.delete(o);if(dynamicsVoice?.o===o)dynamicsVoice=null};
+ o.start(t);o.stop(t+.44);
+}
 function later(t,f){timers.push(setTimeout(f,t))}
 function stop(){holdCleanup();timers.splice(0).forEach(clearTimeout);for(const o of voices){try{o.stop()}catch{}}voices.clear();pane?.querySelectorAll('.active').forEach(a=>a.classList.remove('active'))}
 function line(seq,ms=480){stop();seq.forEach((note,i)=>{if(note!==null)later(i*ms,()=>play(note,.23))})}
@@ -131,8 +147,8 @@ function notationTile(par,kind){const x=el('span','',par,'tile');noteGlyph(x,kin
 function beatRun(events,period=630){stop();let t=0;events.forEach(({n,k,node})=>{later(t,()=>{pane.querySelectorAll('.notation .active').forEach(z=>z.classList.remove('active'));node?.classList.add('active');if(!k.includes('rest'))play(63,Math.max(.095,n*period/1000-.044))});t+=n*period});later(t,()=>pane.querySelectorAll('.notation .active').forEach(z=>z.classList.remove('active')))}
 const G=[
 [
-()=>{title('Elephant feet','Play the same note twice. Keep the device volume comfortable. Which setting sounds more like an elephant?');let level=0,stage=0;const r=selectButtons(['Quiet','Bold'],i=>{level=i;msg(i?'Bold is selected. Choose the same key.':'Quiet is selected. Choose any key.');});r.firstChild.setAttribute('aria-pressed','true');let last,firstLevel;mark(0,2);keys(m=>{play(m,.32,level?.1:.029);if(stage===0){last=m;firstLevel=level;stage=1;mark(1,2);msg('Now use the same key at the other setting.')}else if(last!==m)msg('Try the same key as before so only the loudness changes.');else if(firstLevel!==level){mark(2,2);msg('That’s the same note at two levels. The bolder elephant sound is forte.')}else msg('That stayed at the same level. Try the other setting on the same key.')});reset(G[0][0])},
-()=>{title('Mouse steps','Try two quiet settings on the same key. Then let your grown-up guess which kind of mouse they heard.');let v=0,firstMouseKey,heard=new Set();selectButtons(['Quiet · p','Very quiet · pp'],i=>{v=i;msg(i?'Very quiet, not silent.':'Quiet, but not as quiet as pp.')});keys(m=>{if(firstMouseKey===undefined)firstMouseKey=m;if(m!==firstMouseKey)return msg('Use the same key so only loudness changes.');play(m,.36,v?.016:.045);heard.add(v);mark(heard.size,2);msg(v?'Pianissimo: very quiet, but there is still a sound.':'Piano: quiet. Move to Very quiet when ready.')});mark(0,2);reset(G[0][1])},
+()=>{title('Elephant feet','Play the same note twice. Keep the device volume comfortable. Which setting sounds more like an elephant?');let level=0,stage=0;const r=selectButtons(['Quiet','Bold'],i=>{level=i;msg(i?'Bold is selected. Choose the same key.':'Quiet is selected. Choose any key.');});r.firstChild.setAttribute('aria-pressed','true');let last,firstLevel;mark(0,2);keys(m=>{playDynamicsKey(m,level?.133:.061);if(stage===0){last=m;firstLevel=level;stage=1;mark(1,2);msg('Now use the same key at the other setting.')}else if(last!==m)msg('Try the same key as before so only the loudness changes.');else if(firstLevel!==level){mark(2,2);msg('That’s the same note at two levels. The bolder elephant sound is forte.')}else msg('That stayed at the same level. Try the other setting on the same key.')});reset(G[0][0])},
+()=>{title('Mouse steps','Try two quiet settings on the same key. Then let your grown-up guess which kind of mouse they heard.');let v=0,firstMouseKey,heard=new Set();selectButtons(['Quiet · p','Very quiet · pp'],i=>{v=i;msg(i?'Very quiet, not silent.':'Quiet, but not as quiet as pp.')});keys(m=>{if(firstMouseKey===undefined)firstMouseKey=m;if(m!==firstMouseKey)return msg('Use the same key so only loudness changes.');playDynamicsKey(m,v?.046:.086);heard.add(v);mark(heard.size,2);msg(v?'Pianissimo: very quiet, but there is still a sound.':'Piano: quiet. Move to Very quiet when ready.')});mark(0,2);reset(G[0][1])},
 ()=>{title('Train into the tunnel','Listen to the gaps grow. Then make your own train: four taps, each with a little more room before the next.');const r=row();button('Listen to the train',()=>{stop();[0,230,610,1170].forEach(t=>later(t,()=>play(48,.12)));msg('Listen to how the gaps grow. Slowing down like this is rallentando.')},r);let t=[];mark(0,4);button('Tap a chuff',()=>{const now=performance.now();if(t.length>=4)t=[];t.push(now);play(48,.11);if(t.length<4)mark(t.length,4);if(t.length===4){const [a,b,c,d]=t;const good=b-a<c-b&&c-b<d-c;mark(good?4:3,4);msg(good?'The gaps opened up. You slowed for the tunnel!':'Try again: after each tap, leave more space than before.');if(!(b-a<c-b&&c-b<d-c)) mark(3,4)}else msg('Chuff '+t.length+' of 4.')},r);reset(G[0][2])},
 ()=>{title('The sound Hen kept','Start with quick train sounds. Leave a gap, then choose what sound to keep from the tunnel.');let x=0;const r=row();mark(0,3);button('Lively train',()=>{line([52,52,52,52],260);x=1;mark(1,3);msg('Allegro: a lively train. Let the train stop, then choose the gap.')},r);button('Leave a quiet space',()=>{if(x<1)return msg('Start with the train.');stop();x=2;mark(2,3);msg('A silent space, ready for the sound you kept.')},r);for(const [a,n] of [['Soft tunnel tap',60],['Tiny schoolroom squeak',75]])button(a,()=>{if(x<2)return msg('Try the train and the quiet space first.');play(n,.3,.024);mark(3,3);msg('You chose a quiet sound to finish. What changed after the train?')},r);reset(G[0][3])}
 ],
