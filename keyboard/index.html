@@ -9,7 +9,21 @@
   <nav aria-label="Main navigation"><a data-nav="home" href="../index.html">Home</a><a data-nav="explore" href="../explore.html">Explore</a><a data-nav="keyboard" href="./">Keyboard</a><a data-nav="maker" href="../music-maker.html">Music Maker</a><a data-nav="grownups" href="../grownups.html">Grown-ups</a></nav>
 </header>
 <main>
-<section class="page-hero compact keyboard-hero"><p class="eyebrow">Play the Music House</p><h1>Interactive keyboard</h1><p>Hear the same musical ideas Hen and Bea meet in the book. Start with free play, then try short games for note names, steps and skips, tones and semitones, and the C-major tonic triad.</p></section>
+<section class="page-hero compact keyboard-hero"><script data-shop-return>
+(() => {
+  if (window.self !== window.top || !document.referrer) return;
+  const from = new URL(document.referrer);
+  const shopOrigin = 'https://suite.sapiverpress.co.uk';
+  if (from.origin !== shopOrigin || (from.pathname !== '/' && !from.pathname.startsWith('/shop/'))) return;
+  const back = document.createElement('a');
+  back.id = 'return-to-hen-bea-shop';
+  back.className = 'button secondary';
+  back.style.marginBottom = '0.875rem';
+  back.href = shopOrigin + '/shop/';
+  back.textContent = '← Back to Hen & Bea Shop';
+  document.currentScript.before(back);
+})();
+</script><p class="eyebrow">Play the Music House</p><h1>Interactive keyboard</h1><p>Hear the same musical ideas Hen and Bea meet in the book. Start with free play, then try short games for note names, steps and skips, tones and semitones, and the C-major tonic triad.</p></section>
 <section class="section keyboard-section" style="padding-top:26px">
   <div class="keyboard-card">
     <div class="keyboard-mode-tabs" role="tablist" aria-label="Keyboard games">
