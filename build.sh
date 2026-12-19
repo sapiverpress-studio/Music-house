@@ -17,9 +17,11 @@ cat src-chunks/app.js.part* > dist/app.js
 cat src-chunks/styles.css.part* > dist/styles.css
 cat src-chunks/keyboard.js.part* > dist/keyboard.js
 
-# Copy the approved story artwork into this deploy from the immutable
-# production snapshot that currently contains the 18 web-optimised images.
-ASSET_BASE="https://6aaa876af7a7680a38799ad3--henandbeas-musichouse.netlify.app/assets/art"
+# Copy the approved 18 WebP assets from the last verified production snapshot.
+# If Netlify expires an immutable snapshot, the still-published site can be
+# used as the identical asset source; never publish missing or non-WebP art.
+ASSET_BASE="https://6b23f577a0f6d06e2138b094--henandbeas-musichouse.netlify.app/assets/art"
+LIVE_ASSET_BASE="https://henandbeas-musichouse.netlify.app/assets/art"
 assets=(
   "01_G1_CH01_STORY_P01_8.5-square.webp"
   "02_G1_CH01_STORY_P02_8.5-square.webp"
@@ -43,9 +45,21 @@ assets=(
 
 for asset in "${assets[@]}"; do
   echo "Fetching ${asset}"
-  curl --fail --silent --show-error --location \
-    "${ASSET_BASE}/${asset}" \
-    --output "dist/assets/art/${asset}"
+  destination="dist/assets/art/${asset}"
+  copied=false
+  for base in "$ASSET_BASE" "$LIVE_ASSET_BASE"; do
+    if curl --fail --silent --show-error --location --connect-timeout 8 --max-time 20 \
+      "${base}/${asset}" --output "$destination" &&
+      python3 -c 'import sys; b=open(sys.argv[1],"rb").read(12); sys.exit(not (b[:4]==b"RIFF" and b[8:]==b"WEBP"))' "$destination"; then
+      copied=true
+      break
+    fi
+    rm -f "$destination"
+  done
+  if [ "$copied" != true ]; then
+    echo "Unable to verify the approved artwork: ${asset}" >&2
+    exit 1
+  fi
 done
 
 echo "Hen & Bea Music House built in dist/"
