@@ -28,6 +28,37 @@ function unlock(){
  }catch{}
 }
 function play(midi=60,d=.24,amp=.045){if(!ac||muted)return;const o=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=440*2**((midi-69)/12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(Math.min(.13,amp),t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gain).connect(lessonGain);voices.add(o);o.onended=()=>voices.delete(o);o.start(t);o.stop(t+d+.01)}
+// A duration example must remain audible for the whole selected count.
+function sustainedVoice(midi,amp){
+ const o=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime;
+ o.type='triangle';
+ o.frequency.value=440*2**((midi-69)/12);
+ gain.gain.setValueAtTime(0,t);
+ gain.gain.linearRampToValueAtTime(amp,t+.018);
+ o.connect(gain).connect(lessonGain);voices.add(o);
+ o.onended=()=>{voices.delete(o);o.disconnect();gain.disconnect()};
+ o.start(t);
+ return {o,gain,t};
+}
+function playSustained(midi,duration,amp){
+ if(!ac||muted)return;
+ const {o,gain,t}=sustainedVoice(midi,amp),end=t+duration;
+ // Fade only at the very end; stop before the next beat can begin.
+ gain.gain.setValueAtTime(amp,end-.035);
+ gain.gain.linearRampToValueAtTime(0,end);
+ o.stop(end);
+}
+function holdSustained(midi,amp){
+ unlock();if(!ac||muted)return ()=>{};
+ const {o,gain}=sustainedVoice(midi,amp);
+ let ended=false;
+ return ()=>{if(ended)return;ended=true;const now=ac.currentTime;
+  if(gain.gain.cancelAndHoldAtTime)gain.gain.cancelAndHoldAtTime(now);
+  else {const level=gain.gain.value;gain.gain.cancelScheduledValues(now);gain.gain.setValueAtTime(level,now)}
+  gain.gain.linearRampToValueAtTime(0,now+.035);
+  try{o.stop(now+.035)}catch{}
+ };
+}
 // The same bright, sustained note at each dynamics setting. On small
 // speakers its upper harmonics still carry when the fundamental is weak.
 function playDynamicsKey(midi,amp){
@@ -154,13 +185,14 @@ const G=[
 ],
 [
 ()=>{title('Penguin pause','Demonstrate two waddles and one silent beat. Then help the penguin do it without filling the silence.');const steps=sequence('Watch the three places.',['Waddle','Waddle','Rest']);const r=row();button('Show me',()=>{pulsePlay(steps,[1,1,0],720,2);msg('The third place still takes a full beat, but makes no sound.')},r);let i=0,resting=false;mark(0,3);function move(s){if(i>=3||resting)return;const rest=i===2;if(rest!==s)return msg(rest?'Leave this beat silent. Choose Rest.':'The penguin waddles on this beat. Choose Waddle.');steps.forEach(y=>y.classList.remove('active'));steps[i].classList.add('active');if(s){resting=true;msg('Watch the silent place for one beat.');later(720,()=>{i++;resting=false;mark(3,3);steps[2].classList.remove('active');msg('Two sounds, then one full beat of silence.')});return}play(63,.09);i++;mark(i,3);msg('Now try place '+(i+1)+'.')}button('Waddle',()=>move(false),r);button('Rest (no sound)',()=>move(true),r);holdCleanup=()=>{resting=false};reset(G[1][0])},
-()=>{title('Fish on a string','Watch four steady beats. Choose four beats of sound, or two beats of sound followed by two silent beats.');const s=sequence('One steady count.',['1','2','3','4']);const r=row();let tried=new Set();function run(length){stop();for(let i=0;i<4;i++)later(i*620,()=>{s.forEach(x=>x.classList.remove('active'));s[i].classList.add('active')});play(63,length*.62-.02,.05);later(2480,()=>{tried.add(length);s.forEach(x=>x.classList.remove('active'));mark(tried.size,2);msg(length===4?'Four beats of sound. Keep the same steady count.':'Two beats of sound, then two beats of silence.')});msg('Look for when the sound stops.')}button('Sound for all four',()=>run(4),r);button('Sound for two, rest for two',()=>run(2),r);mark(0,2);reset(G[1][1])},
+()=>{title('Fish on a string','Watch four steady beats. Choose four beats of sound, or two beats of sound followed by two silent beats.');const s=sequence('One steady count.',['1','2','3','4']);const r=row();let tried=new Set();function run(length){stop();for(let i=0;i<4;i++)later(i*620,()=>{s.forEach(x=>x.classList.remove('active'));s[i].classList.add('active')});playSustained(63,length*.62-.02,.05);later(2480,()=>{tried.add(length);s.forEach(x=>x.classList.remove('active'));mark(tried.size,2);msg(length===4?'Four beats of sound. Keep the same steady count.':'Two beats of sound, then two beats of silence.')});msg('Look for when the sound stops.')}button('Sound for all four',()=>run(4),r);button('Sound for two, rest for two',()=>run(2),r);mark(0,2);reset(G[1][1])},
 ()=>{title('Little-Little, Big','Keep two big, steady beats. Make two little taps during one beat and one tap during the other. Swap when you are ready.');const spots=sequence('Keep the big beats steady.',['First beat','Second beat']);const r=row();button('Show little-little, big',()=>{pulsePlay(spots,[2,1],840,2);msg('Two evenly spaced taps in the first beat; one tap in the second.')},r);button('Show big, little-little',()=>{pulsePlay(spots,[1,2],840,2);msg('One tap in the first beat; two evenly spaced taps in the second.')},r);button('Keep a beat for me',()=>{pulsePlay(spots,[1,1],840,4);msg('Use the steady ticks as your pulse; put your two little taps inside one beat.')},r);
 let round=0,i=0,t=[0,0];const targets=[[2,1],[1,2]];const out=strip('Make the first beat.');mark(0,2);button('Tap a little step',()=>{if(round===2)return;if(t[i]>=2)return msg('Two little taps fit here. Move to the next beat.');t[i]++;play(67,.095,.047);out.textContent='Beat '+(i+1)+': '+t[i]+' tap'+(t[i]===1?'':'s')+'.'},r);button('Next beat',()=>{if(round===2)return;if(t[i]!==targets[round][i]){t[i]=0;out.textContent='Try beat '+(i+1)+' again.';return msg('Listen to the example and count how many steps fit in this beat.')}if(i===0){i=1;out.textContent='Make the second beat.';return}round++;mark(round,2);if(round===1){i=0;t=[0,0];out.textContent='Now swap: big, little-little.';msg('You made the first pattern. Try it the other way.')}else{out.textContent='Both patterns done.';msg('You matched both tap patterns. Try again with the demo to hear them on steady beats.')}},r);reset(G[1][2])},
-()=>{title('Hold That Sound','Ask a grown-up to lift a hand whenever they like. Press and hold one sound. When you see the signal, let go. Swap roles after your go.');const r=row(),hold=button('Hold to sound',()=>{},r,'primary');hold.style.touchAction='none';let started=false,cueTimer;mark(0,1);holdCleanup=()=>{started=false;clearTimeout(cueTimer);hold.setAttribute('aria-pressed','false')};
-function start(e){if(started)return;unlock();stop();started=true;if(e.pointerId!=null)hold.setPointerCapture(e.pointerId);hold.setAttribute('aria-pressed','true');play(60,12,.056);msg('Keep the sound going. Watch your grown-up’s hand.');cueTimer=setTimeout(()=>{started=false;stop();hold.setAttribute('aria-pressed','false');msg('Take a little break. Try another round with your grown-up.')},12000)}
-function end(){if(!started)return;started=false;clearTimeout(cueTimer);stop();hold.setAttribute('aria-pressed','false');mark(1,1);msg('Did you stop together at the hand signal? Swap roles and have another go.')}
-hold.onpointerdown=start;hold.onpointerup=end;hold.onpointercancel=end;hold.onlostpointercapture=end;hold.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)start(e)}};hold.onkeyup=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();end()}};hold.onblur=end;reset(G[1][3])}
+()=>{title('Hold That Sound','Ask a grown-up to lift a hand whenever they like. Press and hold one sound. When you see the signal, let go. Swap roles after your go.');
+const r=row();mark(0,1);
+holdButton('Hold to sound',()=>{msg('Keep the sound going. Watch your grown-up’s hand.');return holdSustained(60,.056)},()=>{
+ mark(1,1);msg('Did you stop together at the hand signal? Swap roles and have another go.');
+},r);reset(G[1][3])}
 ],
 [
 ()=>{title('Find another C','Find the first C just left of two black keys. Listen to it, then find the next C at the far right.');const r=row();button('Play the first C',()=>{play(60);msg('This C is the first white key. Where’s the next C?')},r);mark(0,1);keys(m=>{play(m);if(m===72){mark(1,1);msg('Same letter, higher sound. You found the next C.')}else msg('Keep moving right. On this piano, the next C is the last white key.')});reset(G[2][0])},
@@ -278,10 +310,11 @@ keys(m=>{play(m);if(i>=3)return;if(m!==a[i])return msg(i<2?'The natural still ma
  const replay=button('Hear this interval again',()=>{const d=data[i];line([d[4],d[6]],475)},actions);
  function paint(){
   const [clef,k,num,root,rootM,target,top,options]=data[i];diagram.textContent='';work.textContent='';
-  question.textContent=clef[0].toUpperCase()+clef.slice(1)+' clef · '+k+' major: place a '+num+' above '+k+'.';
+  const interval=(num==='octave'?'an ':'a ')+num;
+  question.textContent=clef[0].toUpperCase()+clef.slice(1)+' clef · '+k+' major: place '+interval+' above '+k+'.';
   svgStaff(clef,keysig(k,clef),[{pos:root,x:100,stem:true}],diagram);
   continueButton.disabled=true;replay.disabled=true;
-  choices(options.map(notePosition),options.indexOf(target),'You placed a '+num+'. Listen from the home note to the higher note.','Keep the tonic as 1 and count each line or space up to the requested interval.',()=>{
+  choices(options.map(notePosition),options.indexOf(target),'You placed '+interval+'. Listen from the home note to the higher note.','Keep the tonic as 1 and count each line or space up to the requested interval.',()=>{
    diagram.textContent='';svgStaff(clef,keysig(k,clef),[{pos:root,x:100,stem:true},{pos:target,x:170,active:true,stem:true}],diagram);
    line([rootM,top],475);mark(i+1,4);replay.disabled=false;
    continueButton.disabled=i===data.length-1; if(!continueButton.disabled)continueButton.focus({preventScroll:true});else replay.focus({preventScroll:true})
