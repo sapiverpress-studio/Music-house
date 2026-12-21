@@ -122,8 +122,8 @@ function sequence(label,list){strip(label);const r=row();return list.map((x,i)=>
 function pulsePlay(steps,events,period=680,rounds=1){stop();for(let i=0;i<steps.length*rounds;i++)later(i*period,()=>{const j=i%steps.length;steps.forEach(z=>z.classList.remove('active'));steps[j].classList.add('active');const n=events[j];if(n>0)for(let k=0;k<n;k++)later(k*period/n,()=>play(63,.075))});later(steps.length*rounds*period,()=>steps.forEach(z=>z.classList.remove('active')))}
 function repeatSteps(count,fn){let i=0;mark(0,count);const next=()=>{i++;mark(i,count);if(i<count)fn(i,next)};fn(i,next)}
 function svgStaff(clef,token=[],notesAt=[],par=pane,opts={}){
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 338 86');svg.setAttribute('class','staff');svg.setAttribute('role','img');
- svg.setAttribute('aria-label',opts.label||clef+' clef on five lines'+(notesAt.length?'; '+notesAt.map(n=>notePosition(typeof n==='number'?n:n.pos)).join(', '):''));
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 -6 338 98');svg.setAttribute('class','staff');svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',opts.label||clef+' clef on five lines'+(token.length?'; '+token.map(([ch,n])=>({ '♯':'sharp','♭':'flat','♮':'natural' }[ch])+' on the '+notePosition(n)).join(', ')+(notesAt.length?'; '+notesAt.map(n=>notePosition(typeof n==='number'?n:n.pos)).join(', '):''):notesAt.length?'; '+notesAt.map(n=>notePosition(typeof n==='number'?n:n.pos)).join(', '):''));
  const add=(tag,attrs,txt)=>{const z=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))z.setAttribute(k,v);if(txt)z.textContent=txt;svg.append(z);return z};
  const y=n=>59-n*9/2;
  const ln=(x1,x2,pos,b='#304348')=>add('line',{x1,x2,y1:y(pos),y2:y(pos),stroke:b});
@@ -133,7 +133,11 @@ function svgStaff(clef,token=[],notesAt=[],par=pane,opts={}){
  token.forEach(([ch,n],i)=>sm({'♯':0xe262,'♭':0xe260,'♮':0xe261}[ch],48+i*12,y(n),34));
  if(opts.time){for(const [i,n] of opts.time.split('/').entries())sm(0xe080+Number(n),60+token.length*12,y(6-i*4),36)}
  for(const x of opts.barlines||[])add('line',{x1:x,y1:y(8),x2:x,y2:y(0),stroke:'#304348','stroke-width':1.4});
- notesAt.forEach((raw,i)=>{
+ const rendered=notesAt.map((raw,i)=>{const o=typeof raw==='number'?{pos:raw}:raw;return {...o,x:o.x||((opts.stack?126:opts.start||88)+(opts.stack?0:i*30))}});
+ const dirFor=group=>{const p=group.map(o=>o.pos);return p.length>0 && Math.max(...p)-4>=4-Math.min(...p)?-1:1};
+ const groups=new Map(),beams=[];
+ for(const [a,b] of opts.beams||[]){const ns=rendered.filter(o=>o.stem&&o.x>=a&&o.x<=b);if(ns.length<2)continue;const dir=dirFor(ns);const end=dir===1?Math.min(...ns.map(o=>y(o.pos)))-18:Math.max(...ns.map(o=>y(o.pos)))+18;ns.forEach(o=>groups.set(o,{dir,end}));beams.push([ns[0].x+dir*4,ns.at(-1).x+dir*4,end])}
+ rendered.forEach((raw,i)=>{
   const o=typeof raw==='number'?{pos:raw}:raw,n=o.pos,x=o.x||((opts.stack?126:opts.start||88)+(opts.stack?0:i*30)),yy=y(n);
   if(n<=-2)for(let k=-2;k>=n;k-=2)ln(x-8,x+8,k,'#193d43');
   if(n>=10)for(let k=10;k<=n;k+=2)ln(x-8,x+8,k,'#193d43');
@@ -141,11 +145,11 @@ function svgStaff(clef,token=[],notesAt=[],par=pane,opts={}){
   if(o.acc)sm({'♯':0xe262,'♭':0xe260,'♮':0xe261}[o.acc],x-15,yy,32);
   const head=add('ellipse',{cx:x,cy:yy,rx:5.4,ry:3.2,fill:o.hollow?'#fffcf2':o.active?'#185d42':'#193d43',stroke:o.hollow?'#193d43':'none','stroke-width':o.hollow?1.6:0,transform:'rotate(-18 '+x+' '+yy+')'});
   if(o.active){head.setAttribute('stroke','#185d42');head.setAttribute('stroke-width','2')}
-  if(o.stem)add('line',{x1:x+4,y1:yy,x2:x+4,y2:yy-18,stroke:'#193d43','stroke-width':1.15});
+  if(o.stem){const {dir,end}=groups.get(o)||{dir:dirFor([o]),end:null};const xx=x+dir*4;add('line',{x1:xx,y1:yy,x2:xx,y2:end??yy-dir*18,stroke:'#193d43','stroke-width':1.15})}
   if(o.dot)add('circle',{cx:x,cy:y(n-1.6),r:1.4,fill:'#193d43'});
  });
- for(const beam of opts.beams||[]){const [x1,x2,n]=beam;add('line',{x1:x1+4,x2:x2+4,y1:y(n)-18,y2:y(n)-18,stroke:'#193d43','stroke-width':2.4})}
- if(opts.curve){const [x1,n1,x2,n2]=opts.curve,yy1=y(n1)+6,yy2=y(n2)+6;add('path',{d:'M '+x1+' '+yy1+' Q '+((x1+x2)/2)+' '+(Math.max(yy1,yy2)+12)+' '+x2+' '+yy2,fill:'none',stroke:'#193d43','stroke-width':1.5})}
+ for(const [x1,x2,end] of beams)add('line',{x1,x2,y1:end,y2:end,stroke:'#193d43','stroke-width':2.4});
+ if(opts.curve){const [x1,n1,x2,n2]=opts.curve,d=dirFor([{pos:n1},{pos:n2}]),yy1=y(n1)+d*6,yy2=y(n2)+d*6;add('path',{d:'M '+(x1+4)+' '+yy1+' Q '+((x1+x2)/2)+' '+((d===1?Math.max(yy1,yy2):Math.min(yy1,yy2))+d*13)+' '+(x2-4)+' '+yy2,fill:'none',stroke:'#193d43','stroke-width':1.5})}
  par.append(svg);return svg
 }
 function keysig(k,c){
@@ -172,7 +176,7 @@ function holdButton(label,onStart,onEnd,par=pane){
  a.onblur=cancelByInput;holdCleanup=()=>end(true);return a
 }
 const glyph={semibreve:0xe1d2,minim:0xe1d3,crotchet:0xe1d5,quaver:0xe1d7,semiquaver:0xe1d9,'semibreve rest':0xe4e3,'minim rest':0xe4e4,'crotchet rest':0xe4e5,'quaver rest':0xe4e6,'semiquaver rest':0xe4e7};
-function noteGlyph(par,kind){const dotted=kind.startsWith('dotted ');const note=dotted?kind.slice(7):kind;const g=el('span',String.fromCodePoint(glyph[note]||glyph.crotchet)+(dotted?String.fromCodePoint(0xe1e7):''),par,'mnote');g.setAttribute('aria-hidden','true');return g}
+function noteGlyph(par,kind){const dotted=kind.startsWith('dotted ');const note=dotted?kind.slice(7):kind;const g=el('span',String.fromCodePoint(glyph[note==='whole-bar rest'?'semibreve rest':note]||glyph.crotchet)+(dotted?String.fromCodePoint(0xe1e7):''),par,'mnote');g.setAttribute('aria-hidden','true');return g}
 function noteButton(kind,go,par,label){const x=button('',go,par);x.setAttribute('aria-label',label||kind);noteGlyph(x,kind);el('span',label||kind,x);return x}
 function notationTile(par,kind){const x=el('span','',par,'tile');noteGlyph(x,kind);el('span',kind,x);return x}
 function beatRun(events,period=630){stop();let t=0;events.forEach(({n,k,node})=>{later(t,()=>{pane.querySelectorAll('.notation .active').forEach(z=>z.classList.remove('active'));node?.classList.add('active');if(!k.includes('rest'))play(63,Math.max(.095,n*period/1000-.044))});t+=n*period});later(t,()=>pane.querySelectorAll('.notation .active').forEach(z=>z.classList.remove('active')))}
@@ -226,8 +230,8 @@ const r=row();button('Hear the whole clue',()=>line(pattern,470),r);pane.insertB
 [
 ()=>{title('Kite Tail','Choose a written note that fits each glide. Listen to the sound while four equal beat boxes pass.');const r=row();r.classList.add('notation');const clips=[['Short glide · two beats',2],['Long glide · four beats',4],['Quick tug · one beat',1],['Two quick tugs fit one beat · choose one tug',.5],['Four tiny tugs fit one beat · choose one tug',.25]];const ns=[['semibreve',4],['minim',2],['crotchet',1],['quaver',.5],['semiquaver',.25]];mark(0,5);let i=0;const help=strip(clips[i][0]);for(const[k,n]of ns)noteButton(k,()=>{if(i>=5)return;play(64,n*.62-.033);if(n!==clips[i][1])return msg('That note fills '+n+' beat'+(n===1?'':'s')+'. Compare it with the glide.');mark(++i,5);msg('Right: '+k+' fills '+n+' beat'+(n===1?'':'s')+'.');help.textContent=i===5?'You matched all five written note lengths.':clips[i][0]},r);const model=el('div','',pane,'tool');el('p','Say the steady count as each glide begins.',model);const boxes=sequence('Four equal beat places.',['First','Second','Third','Fourth']);const demos=row();for(const[T,n]of [['Hear a long glide',4],['Hear a short glide',2]])button(T,()=>{stop();play(64,n*.58-.028);boxes.forEach((z,i)=>later(i*580,()=>{boxes.forEach(x=>x.classList.remove('active'));z.classList.add('active')}));later(2320,()=>boxes.forEach(x=>x.classList.remove('active'))) },demos);reset(G[3][0])},
 ()=>{title('Pack a Bar','Make exactly one bar. In 3/4 we’ve placed one crotchet: fill the two beats that are left with sounds or rests.');const r=row(),tiles=row(),ctl=row();tiles.classList.add('notation');ctl.classList.add('notation');let target=3,used=0,events=[];function barProgress(){mark(used*4,target*4);document.querySelector('.progress').textContent=used+' of '+target+' beats filled'}function add(k,n){if(used+n>target)return msg('That goes past the barline. Pick something shorter.');const node=notationTile(tiles,k);events.push({k,n,node});used+=n;barProgress();msg(used===target?'The bar fits. Listen to check the sounds and rests.':(target-used)+' beats left before the barline.')}
-function begin(n,f){stop();target=n;used=0;events=[];tiles.textContent='';barProgress();if(f)add('crotchet',1);else msg(n+' crotchet beats fit in this bar.')}
-for(const[t,n,f]of [['2/4',2,false],['3/4',3,true],['4/4',4,false],['C · common time',4,false]])button(t,()=>begin(n,f),r);for(const[k,n]of [['minim',2],['crotchet',1],['quaver',.5],['semiquaver',.25],['minim rest',2],['crotchet rest',1],['quaver rest',.5],['semiquaver rest',.25]])noteButton(k,()=>add(k,n),ctl);button('Make a whole-bar rest instead',()=>{begin(target,false);add('semibreve rest',target);msg('One whole-bar rest keeps all '+target+' beats silent.')},r);const controls=row();button('Play my bar',()=>{if(used!==target)return msg('Fill every beat before playing.');beatRun(events)},controls);button('Clear this bar',()=>begin(target,target===3),controls);begin(3,true);reset(G[3][1])},
+function begin(n,f){stop();target=n;used=0;events=[];tiles.textContent='';barProgress();const desc=pane.querySelector('.instructions');if(f){add('crotchet',1);desc.textContent='Make exactly one bar. In 3/4, one crotchet is already there. Fill the two beats that are left.'}else{desc.textContent='Make exactly one bar. Fill '+n+' crotchet beats with sounds or rests.';msg(n+' crotchet beats fit in this bar.')}}
+for(const[t,n,f]of [['2/4',2,false],['3/4',3,true],['4/4',4,false],['C · common time',4,false]])button(t,()=>begin(n,f),r);for(const[k,n]of [['minim',2],['crotchet',1],['quaver',.5],['semiquaver',.25],['minim rest',2],['crotchet rest',1],['quaver rest',.5],['semiquaver rest',.25]])noteButton(k,()=>add(k,n),ctl);button('Make a whole-bar rest instead',()=>{begin(target,false);add('whole-bar rest',target);msg('One whole-bar rest keeps all '+target+' beats silent.')},r);const controls=row();button('Play my bar',()=>{if(used!==target)return msg('Fill every beat before playing.');beatRun(events)},controls);button('Clear this bar',()=>begin(target,target===3),controls);begin(3,true);reset(G[3][1])},
 ()=>{title('Give It a Dot','The dot after a notehead adds half the note’s value. Hear the same pitch with and without a dot.');const r=row();r.classList.add('notation');for(const[k,n]of [['minim',2],['dotted minim',3],['crotchet',1],['dotted crotchet',1.5],['quaver',.5],['dotted quaver',.75]])noteButton(k,()=>{stop();play(64,n*.65-.025);msg(k+' · '+n+' crotchet beat'+(n===1?'':'s')+'.')},r);
 const questions=[['Where does the dotted minim’s extra beat go?',['Before the note','After the first two beats'],1,'The note sounds on through the extra beat.'],['Which lasts as long as three semiquavers?',['A quaver','A dotted quaver'],1,'The dot on the quaver adds one semiquaver.']];repeatSteps(2,(i,next)=>{const[q,o,k,m]=questions[i],z=el('div');el('p',q,z);choices(o,k,m,'Try listening to the two examples again.',next,z)});reset(G[3][2])},
 ()=>{
