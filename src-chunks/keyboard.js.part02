@@ -1,1 +1,136 @@
-/* Keyboard source is now contained in keyboard.js.part01. */
+push({osc,gain});
+    }
+    return {nodes,sampled:false};
+  }
+  function releaseVoice(voice,when){
+    if(!voice||!audioCtx)return;const releaseAt=when??audioCtx.currentTime,end=releaseAt+.16;
+    voice.nodes.forEach(({osc,gain})=>{
+      try{
+        gain.gain.cancelScheduledValues(releaseAt);
+        gain.gain.setTargetAtTime(.0001,releaseAt,.045);
+        osc.stop(end+.04);
+      }catch{/* The recorded sample may already have finished naturally. */}
+    });
+  }
+  const audio={
+    start(note,id,vol=.28){const a=ctx();if(!a)return;if(activeVoices.has(id))releaseVoice(activeVoices.get(id));const voice=makeVoice(note,a.currentTime,vol);if(voice){activeVoices.set(id,voice);if(voice.sampled||voice.ring){const source=voice.nodes[0].osc,prior=source.onended;source.onended=()=>{prior?.();if(activeVoices.get(id)===voice){activeVoices.delete(id);sustained.delete(id);}};}}},
+    stop(id){const voice=activeVoices.get(id);if(!voice)return;activeVoices.delete(id);releaseVoice(voice);},
+    play(note,vol=.16,duration=.4,delay=0){const a=ctx();if(!a)return;const when=a.currentTime+delay,voice=makeVoice(note,when,vol);if(voice)releaseVoice(voice,when+Math.max(.05,duration-.11));},
+    setVolume(value){volumeLevel=Math.max(.55,Math.min(1.8,Number(value)||1.35));localStorage.setItem('music-house-volume',String(volumeLevel));if(masterGain&&audioCtx)masterGain.gain.setTargetAtTime(volumeLevel,audioCtx.currentTime,.03);}
+  };
+
+  function setFeedback(text,good=false){const el=document.querySelector('#keyboardFeedback');if(el){el.textContent=text;el.classList.toggle('good',good);}}
+  function clearActive(){document.querySelectorAll('.music-key').forEach(k=>k.classList.remove('target','selected'));}
+  function cue(note,duration=.4,delay=0){audio.play(note,.16,duration,delay);}
+  function stopAll(){
+    heldPointers.forEach(({id})=>audio.stop(id));heldPointers.clear();
+    activePointers.clear();
+    sustained.forEach(id=>audio.stop(id));sustained.clear();
+    document.querySelectorAll('.music-key').forEach(k=>k.classList.remove('pressed'));
+  }
+  function showPressed(note){
+    document.querySelectorAll('.music-key').forEach(key=>{
+      if(key.dataset.note===note)key.classList.toggle('pressed',[...heldPointers.values()].some(held=>held.note===note));
+    });
+  }
+  function releaseHeld(pointerId,allowSustain=true){
+    const held=heldPointers.get(pointerId);if(!held)return;
+    heldPointers.delete(pointerId);showPressed(held.note);
+    if(allowSustain&&document.querySelector('#sustainToggle')?.checked&&(activeVoices.get(held.id)?.sampled||activeVoices.get(held.id)?.ring))sustained.add(held.id);
+    else audio.stop(held.id);
+  }
+  function pressKey(pointerId,key){
+    const note=key.dataset.note;
+    if(heldPointers.get(pointerId)?.note===note)return;
+    releaseHeld(pointerId);
+    const id=`keyboard-${pointerId}-${++noteSerial}`;
+    heldPointers.set(pointerId,{id,note});showPressed(note);
+    audio.start(note,id,.28);handleKey(note,true);
+  }
+  function keyAtPoint(shell,event){
+    const key=document.elementFromPoint(event.clientX,event.clientY)?.closest('.music-key');
+    return key&&shell.contains(key)?key:null;
+  }
+  function shouldExpand(){return Boolean(rangeMedia?.matches);}
+  function buildKeyboard(){
+    const shell=document.querySelector('#interactiveKeyboard');if(!shell)return;
+    const expanded=shouldExpand();if(renderedExpanded===expanded&&shell.children.length)return;
+    stopAll();renderedExpanded=expanded;shell.innerHTML='';
+    const naturals=expanded?fullNaturals:lowerNaturals;
+    shell.dataset.range=expanded?'two-octave':'one-octave';
+    shell.setAttribute('aria-label',expanded?'Two octave touch piano keyboard, C4 to C6':'One octave touch piano keyboard, C4 to C5');
+    shell.style.setProperty('--white-count',String(naturals.length));
+    shell.style.setProperty('--black-width',`${(100/naturals.length)*.58}%`);
+
+    const white=document.createElement('div');white.className='keyboard-whites';
+    naturals.forEach(note=>{
+      const b=document.createElement('button');b.type='button';b.className='music-key white-key';b.dataset.note=note;
+      b.innerHTML=`<span>${labelFor(note)}</span>`;b.setAttribute('aria-label',`Play ${labelFor(note)}, octave ${note.slice(-1)}`);white.appendChild(b);
+    });
+    shell.appendChild(white);
+
+    blackKeys.forEach(([note,after])=>{
+      const afterIndex=naturals.indexOf(after);if(afterIndex<0||afterIndex>=naturals.length-1)return;
+      const b=document.createElement('button');b.type='button';b.className='music-key black-key';b.dataset.note=note;
+      b.innerHTML=`<span>${labelFor(note)}</span>`;b.setAttribute('aria-label',`Play ${labelFor(note)}, octave ${note.slice(-1)}`);
+      b.style.left=`${((afterIndex+1)/naturals.length)*100}%`;shell.appendChild(b);
+    });
+
+    shell.querySelectorAll('.music-key').forEach(b=>{
+      if(state.selected.includes(b.dataset.note))b.classList.add('selected');
+    });
+  }
+
+  function setupPointerPlaying(){
+    const shell=document.querySelector('#interactiveKeyboard');if(!shell)return;
+    shell.addEventListener('pointerdown',event=>{
+      const key=keyAtPoint(shell,event);if(!key)return;
+      event.preventDefault();activePointers.add(event.pointerId);shell.setPointerCapture?.(event.pointerId);
+      pressKey(event.pointerId,key);
+    });
+    shell.addEventListener('pointermove',event=>{
+      if(!activePointers.has(event.pointerId))return;
+      event.preventDefault();const key=keyAtPoint(shell,event);
+      if(key)pressKey(event.pointerId,key);else releaseHeld(event.pointerId);
+    });
+    const finish=(event,allowSustain)=>{activePointers.delete(event.pointerId);releaseHeld(event.pointerId,allowSustain);};
+    shell.addEventListener('pointerup',event=>finish(event,true));
+    shell.addEventListener('pointercancel',event=>finish(event,false));
+    shell.addEventListener('lostpointercapture',event=>finish(event,false));
+    shell.addEventListener('click',event=>{
+      const key=event.target.closest('.music-key');
+      if(key&&event.detail===0){cue(key.dataset.note,.55);handleKey(key.dataset.note,true);}
+    });
+  }
+
+  function setupFullscreen(){
+    const consoleEl=document.querySelector('.piano-console'),button=document.querySelector('#pianoFullscreen');
+    if(!consoleEl||!button)return;
+    const sync=active=>{
+      consoleEl.classList.toggle('immersive',active);
+      document.body.classList.toggle('keyboard-immersive',active);
+      button.setAttribute('aria-pressed',String(active));
+      button.textContent=active?'Exit full screen':'Full screen';
+    };
+    button.addEventListener('click',async()=>{
+      if(consoleEl.classList.contains('immersive')){
+        if(document.fullscreenElement===consoleEl){try{await document.exitFullscreen();}catch{}}
+        sync(false);return;
+      }
+      sync(true);
+      if(consoleEl.requestFullscreen){try{await consoleEl.requestFullscreen();}catch{/* Screen-filling layout remains available. */}}
+    });
+    document.addEventListener('fullscreenchange',()=>{
+      if(document.fullscreenElement===consoleEl)sync(true);
+      else if(consoleEl.classList.contains('immersive'))sync(false);
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&consoleEl.classList.contains('immersive')&&!document.fullscreenElement)sync(false);
+    });
+  }
+
+  function modeFree(){stopAll();state.mode='free';state.target=null;state.pair=null;state.selected=[];clearActive();setFeedback('Free play: press and hold any key to sustain its sound.');}
+  function modeFind(){stopAll();state.mode='find';state.selected=[];clearActive();newFind();}
+  function newFind(){state.target=lowerNaturals[Math.floor(Math.random()*7)];setFeedback(`Find ${labelFor(state.target)}. Press its key.`);}
+  function modeMovement(){stopAll();state.mode='movement';state.selected=[];clearActive();newMovement();}
+  function newMovement(){const choices=[['C4','D4','step'],['D4','E4','step'],['E4','F4','step'],['F4','G4','step'],['C4','E4','skip'],['D4','F4','s

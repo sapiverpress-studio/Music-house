@@ -1,20 +1,11 @@
->
-      <a class="button primary" href="${lessonHref(c.n)}">Enter this room</a>
-    </div></article>`;
-}
-function renderRooms(){ if($('#roomGrid')) $('#roomGrid').innerHTML=chapters.map(roomCard).join(''); }
-function renderHomeRooms(){ if($('#homeRoomGrid')) $('#homeRoomGrid').innerHTML=chapters.slice(0,3).map(roomCard).join(''); }
-
-function initLesson(){
-  if(page!=='lesson') return;
-  const n=Number(document.body.dataset.chapter); const c=chapters[n-1]; if(!c) return;
+=chapters[n-1]; if(!c) return;
   state.lastChapter=n; save();
   document.title=`${c.title} — Hen & Bea's Music House`;
   $('#lessonStatus').textContent=statusFor(n);
   $('#lessonContent').innerHTML=`
     <div class="lesson-hero">
       <div class="lesson-art"><img src="${base}assets/art/${c.art}" alt="Chapter ${n} story illustration"></div>
-      <div class="lesson-intro"><span class="chapter-label">Room ${n} · ${activeBook.label}</span><h1 class="lesson-title">${c.icon} ${c.title}</h1><p>${c.story}</p><div class="concept-box">Musical idea: ${c.concept}</div></div>
+      <div class="lesson-intro"><span class="chapter-label">Room ${n} · ${activeBook.label}</span><h1 class="lesson-title">${c.icon} ${c.title}</h1><p>Listen, play and try this musical idea.</p><details class="lesson-book-notes"><summary>Story and musical idea</summary><p>${c.story}</p><p>${c.concept}</p></details></div>
     </div>
     <div class="mode-tabs" role="tablist" aria-label="Lesson sections">
       ${['Discover','Hear','Play','Practise','Create'].map((m,i)=>`<button class="mode-tab ${i===0?'active':''}" data-mode="${m.toLowerCase()}" type="button">${m}</button>`).join('')}
@@ -32,10 +23,10 @@ function initLesson(){
 function selectMode(n,mode){
   $$('.mode-tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
   const c=chapters[n-1], panel=$('#modePanel'); if(!panel) return;
-  if(mode==='discover') panel.innerHTML=`<p class="eyebrow">Discover</p><h3>${c.title}</h3><p>${c.concept}</p><div class="hear-card"><strong>Book connection</strong><p>${c.story}</p></div><button class="button secondary" id="nextHear" type="button">Next: hear it →</button>`;
+  if(mode==='discover') panel.innerHTML=`<p class="eyebrow">Discover</p><h3>${c.title}</h3><p>${c.concept}</p><details class="hear-card"><summary><strong>Book connection</strong></summary><p>${c.story}</p></details><button class="button secondary" id="nextHear" type="button">Next: hear it →</button>`;
   if(mode==='hear') panel.innerHTML=hearPanel(c);
   if(mode==='play'){ panel.innerHTML=gamePanel(c); initGame(c); }
-  if(mode==='practise') panel.innerHTML=`<p class="eyebrow">Practise away from the screen</p><h3>Try this together</h3><div class="practice-card"><p>${c.practice}</p></div><div class="hear-card mastery-card"><strong>When mastered</strong><p>${c.mastery}</p></div><p>Keep it short. Stop while it still feels successful, then come back another day.</p><button class="button primary" id="confidenceBtn" type="button">We feel confident with this</button>`;
+  if(mode==='practise') panel.innerHTML=`<p class="eyebrow">Practise away from the screen</p><h3>Try this together</h3><div class="practice-card"><p>${c.practice}</p><a href="/keyboard/">Use the Music House piano if you need a keyboard.</a></div><div class="hear-card mastery-card"><strong>When mastered</strong><p>${c.mastery}</p></div><p>Keep it short. Stop while it still feels successful, then come back another day.</p><button class="button primary" id="confidenceBtn" type="button">We feel confident with this</button>`;
   if(mode==='create') panel.innerHTML=`<p class="eyebrow">Create</p><h3>Use the new idea in the Music Maker</h3><p>${createPrompt(c.n)}</p><a class="button primary" href="${base}music-maker.html">Open the Music Maker →</a>`;
   if($('#nextHear')) $('#nextHear').addEventListener('click',()=>selectMode(n,'hear'));
   if($('#confidenceBtn')) $('#confidenceBtn').addEventListener('click',()=>{setConfident(n); $('#confidenceBtn').textContent='Marked as confident ✓';});
@@ -103,4 +94,4 @@ function playHearExample(n){
   if(n===7){playSeq(['E','F'],.55,.4);setTimeout(()=>playSeq(['C','D'],.55,.4),1500)}
   if(n===8){playSeq(['C','D','E','F','G','F','E','D','C'],.24,.2)}
   if(n===9){['C','E','G'].forEach(x=>tone(freqs[x],1.0,0,.09));setTimeout(()=>tone(freqs.C,.8),1300)}
-  setTimeout(()=>{if(fb)fb.textContent='Try saying
+  setTimeout(()=>{if(fb)fb.textContent='Try saying what you noticed before playing it agai

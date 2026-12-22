@@ -1,6 +1,4 @@
-ep the spaces even.`;if(score>=75)markGame(n);}});
-}
-function initGrouping(n){ let answer=3; $('#groupPlay').addEventListener('click',()=>{answer=[2,3,4][Math.floor(Math.random()*3)];$('#gameFeedback').textContent='Listen…';for(let r=0;r<2;r++)for(let i=0;i<answer;i++)clickBeat((r*answer+i)*.43,i===0)});$$('.choice[data-group]').forEach(b=>b.addEventListener('click',()=>{const written=answer===4?'4/4 (common time C)':`${answer}/4`;answerSimple(n,+b.dataset.group===answer,`You heard groups of ${answer}. In the book, this grouping is written as ${written}.`)})); }
+ath.floor(Math.random()*3)];$('#gameFeedback').textContent='Listen…';for(let r=0;r<2;r++)for(let i=0;i<answer;i++)clickBeat((r*answer+i)*.43,i===0)});$$('.choice[data-group]').forEach(b=>b.addEventListener('click',()=>{const written=answer===4?'4/4 (common time C)':`${answer}/4`;answerSimple(n,+b.dataset.group===answer,`You heard groups of ${answer}. In the book, this grouping is written as ${written}.`)})); }
 function initStave(n){ const positions=[50,62.5,75,87.5,100,112.5,125,137.5,150];let y=positions[Math.floor(Math.random()*positions.length)];$('#staffNote').setAttribute('cy',y);const answer=Number.isInteger((y-50)/25)?'line':'space';$$('.choice[data-stave]').forEach(b=>b.addEventListener('click',()=>answerSimple(n,b.dataset.stave===answer,`The note is in a ${answer}.`)));$$('.choice[data-clef]').forEach(b=>b.addEventListener('click',()=>answerSimple(n,b.dataset.clef==='treble','This is the treble clef, which the book introduces for reading higher notes.'))); }
 function initPiano(n){
   const keys=[['C',0],['C#',1],['D',0],['D#',1],['E',0],['F',0],['F#',1],['G',0],['G#',1],['A',0],['A#',1],['B',0],['C',0]];
@@ -40,4 +38,11 @@ function initMaker(){
   $('#clearMaker')?.addEventListener('click',()=>{state.maker=Array(8).fill('');save();renderComposer();$('#makerFeedback').textContent='Blank page. Add one note at a time.';});
 }
 function renderParent(){ if(!$('#parentProgress')) return; $('#parentProgress').innerHTML=chapters.map(c=>`<div class="progress-row"><div><strong>Room ${c.n}: ${c.title}</strong><small>${state.completedGames[c.n]?'Game completed':'Game not yet completed'}</small></div><span class="status-chip ${statusFor(c.n).toLowerCase()}">${statusFor(c.n)}</span></div>`).join(''); }
-function initGrownups(){ if(page!=='grownups') return;renderParent();$('#resetProgress')?.addEventListener('click',()=>{if(confirm('Reset all Music House progress on this device?')){state={...defaultState,status
+function initGrownups(){ if(page!=='grownups') return;renderParent();$('#resetProgress')?.addEventListener('click',()=>{if(confirm('Reset all Music House progress on this device?')){state={...defaultState,status:{},completedGames:{},maker:[...defaultState.maker]};save();renderParent();}}); }
+function initHome(){
+  if(page!=='home') return; renderSummary();renderHomeRooms();
+  $('#continueBtn')?.addEventListener('click',()=>{location.href=lessonHref(state.lastChapter||1);});
+}
+function setActiveNav(){ const key=page==='lesson'?'explore':page; $$('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===key)); }
+
+setActiveNav(); renderRooms(); initHome(); initLesson(); initMaker(); initGrownups();

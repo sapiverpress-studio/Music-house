@@ -1,0 +1,39 @@
+@font-face{font-family:Andika;src:url('/music-stories/assets/Andika-Regular.woff2')}@font-face{font-family:Andika;src:url('/music-stories/assets/Andika-Bold.woff2');font-weight:700}body[data-page=keyboard]{font-family:Andika,sans-serif;background:#e9d4a7 url('/music-stories/assets/story-5.webp') center/cover fixed}body[data-page=keyboard]::before{content:'';position:fixed;inset:0;background:#e5d0a883;z-index:-1}body[data-page=keyboard] h1,body[data-page=keyboard] h2,body[data-page=keyboard] h3{font-family:Andika,sans-serif}body[data-page=keyboard] .site-header{background:#254f48;color:#fff4de;border-bottom:3px solid #ac7d45}.site-header nav a{color:#fff4de}.site-header nav a:hover{color:#ffd18d}.site-header nav a.active{color:#fff7e5;border-color:#edbd75}.page-hero.keyboard-hero{margin:1.15rem auto 0;padding:clamp(.8rem,2.8vw,1.6rem);max-width:min(950px,calc(100% - 1.6rem));background:#fff7e4ed;border:3px solid #825d33;border-radius:1rem;box-shadow:0 5px 0 #98714f;display:grid;grid-template-columns:1.1fr .9fr;gap:.9rem;align-items:center}.keyboard-hero h1{font-size:clamp(1.75rem,4vw,3rem);margin:.12rem 0}.keyboard-hero p{font-size:1.05rem;line-height:1.5;margin:.3rem 0}.keyboard-hero .eyebrow{font-size:.8rem;letter-spacing:.03em}.piano-room-art{display:block;width:100%;max-height:220px;object-fit:cover;aspect-ratio:1.8;border:2px solid #9c784d;border-radius:.6rem}.keyboard-section{padding-top:1.2rem!important}.keyboard-card{border:3px solid #98643e!important;box-shadow:0 6px 0 #79532c80;background:#fff7e4!important}.keyboard-mode-tabs .mode-tab{font-weight:700;min-height:44px}.keyboard-mode-tabs .mode-tab.active{background:#315b56}.piano-console{border:2px solid #815f3c!important}.keyboard-help,.keyboard-game-controls{font-size:1.02rem}.section:last-of-type{background:#fff6e7e8;border-radius:.8rem;margin-bottom:1.5rem}.proof-home{font-weight:700;color:#fff4de;text-decoration:none}.keyboard-room-grownups{max-width:950px;margin:0 auto 1.2rem;background:#fff7e4ee;padding:1rem;border:2px solid #9c784d;border-radius:.7rem}.keyboard-room-grownups summary{font-weight:700;cursor:pointer}body[data-page=keyboard] footer{background:#fff7e4ed;display:flex;flex-wrap:wrap;gap:.5rem}body[data-page=keyboard] footer small{width:100%;font-size:.86rem}
+@media(max-width:640px){.page-hero.keyboard-hero{grid-template-columns:1fr;max-width:calc(100% - 1rem);padding:.7rem;gap:.5rem}.piano-room-art{max-height:150px;object-position:center 45%}.keyboard-hero h1{font-size:1.65rem}.keyboard-hero p{font-size:.95rem}.keyboard-section{padding-top:.8rem!important}.site-header{position:relative}.site-header nav{display:none}.keyboard-card{padding:.55rem!important}.keyboard-room-grownups{margin:.5rem}}
+html[data-zoo-piano] .keyboard-hero{display:none!important}html[data-zoo-piano] body[data-page=keyboard]{background:transparent}
+
+/* Keep every character visible; no page-wide sideways scroll on a phone. */
+body[data-page=keyboard] main,body[data-page=keyboard] header,body[data-page=keyboard] footer{max-width:100%;min-width:0}
+body[data-page=keyboard] .site-header nav{min-width:0;max-width:100%;flex-wrap:wrap;overflow:visible}
+body[data-page=keyboard] .site-header nav a{color:#254f48;background:#f3ead9;padding:.5rem .7rem;border:1px solid #d9c8ac;border-radius:.65rem}
+body[data-page=keyboard] .site-header nav a:hover,body[data-page=keyboard] .site-header nav a:focus-visible{color:#173e38;background:#ffe0a8}
+body[data-page=keyboard] .site-header nav a.active{color:#173e38;background:#f4cd84;border-color:#edbd75}
+body[data-page=keyboard] .page-hero.keyboard-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:calc(100% - 1.6rem);max-width:950px}
+body[data-page=keyboard] .piano-room-art{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center}
+body[data-page=keyboard] .keyboard-card,body[data-page=keyboard] .piano-console,body[data-page=keyboard] .keyboard-controls,body[data-page=keyboard] .keyboard-mode-tabs{min-width:0;max-width:100%}
+body[data-page=keyboard] .keyboard-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-page=keyboard] .volume-control{min-width:0;grid-template-columns:minmax(0,1fr) auto}
+.instrument-picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:.4rem .7rem;margin:.75rem 0;font-weight:700}
+.instrument-picker select{width:100%;min-width:0;min-height:44px;padding:.45rem .6rem;border:1px solid #b69a71;border-radius:.55rem;background:#fff6e5;color:#254f48;font-weight:700}
+.instrument-picker small{grid-column:1/-1;font-size:.85rem;font-weight:400;color:#dfd1bb}
+.piano-console.immersive .instrument-picker{margin:.25rem 0;grid-template-columns:auto minmax(0,1fr)}
+.piano-console.immersive .instrument-picker small{display:none}
+html[data-zoo-piano] .instrument-picker,html[data-zoo-piano] .keyboard-room-grownups{display:none!important}
+@media(max-width:640px){
+ body[data-page=keyboard] .page-hero.keyboard-hero{grid-template-columns:minmax(0,1fr);width:calc(100% - 1rem);max-width:none;margin:.5rem auto 0}
+ body[data-page=keyboard] .site-header{padding:.65rem .7rem;gap:.55rem}
+ body[data-page=keyboard] .site-header nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;width:100%;padding:0}
+ body[data-page=keyboard] .site-header nav a{white-space:normal;text-align:center;font-size:.8rem;line-height:1.2;padding:.45rem .15rem;overflow-wrap:anywhere;display:grid;place-items:center;min-height:38px}
+ body[data-page=keyboard] .keyboard-section{padding:.75rem .5rem!important}
+ body[data-page=keyboard] .keyboard-controls{grid-template-columns:minmax(0,1fr)}
+ body[data-page=keyboard] .keyboard-mode-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-bottom:.75rem}
+ body[data-page=keyboard] .keyboard-mode-tabs .mode-tab{white-space:normal;font-size:.84rem;padding:.4rem;min-width:0}
+ body[data-page=keyboard] .keyboard-mode-tabs .mode-tab:first-child{grid-column:1/-1}
+ body[data-page=keyboard] .keyboard-mode-tabs .mode-tab:last-child{grid-column:auto}
+ body[data-page=keyboard] .sustain-control span{min-width:0}
+ body[data-page=keyboard] .white-key span{min-width:0;padding:0 .1rem}
+}
+@media(orientation:landscape) and (max-height:520px){
+ body[data-page=keyboard] .piano-console.immersive .keyboard-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .piano-console.immersive .instrument-picker select{min-height:34px;padding:.2rem .5rem}
+}

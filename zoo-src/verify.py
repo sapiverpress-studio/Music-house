@@ -31,7 +31,7 @@ exercise_pages=[16,17,24,25,32,33,40,41,48,49,54,55,62,63]
 want={'p%02d'%x:x for x in kids}|{'e%02d'%i:exercise_pages[(i-1)//2] for i in range(1,29)}
 assert len(routes)==51 and {r['id'] for r in routes}==set(want), 'Missing or duplicate QR route'
 home=page(root/'index.html')
-assert 'zoo/' in home.hrefs and 'keyboard/' in home.hrefs, 'Homepage links missing'
+assert any(x in home.hrefs for x in ('zoo/','/zoo/')) and any(x in home.hrefs for x in ('keyboard/','/keyboard/')), 'Homepage links missing'
 assert 'interactiveKeyboard' in page(root/'keyboard'/'index.html').ids, 'Missing existing keyboard'
 assert (root/'lessons'/'chapter-01.html').is_file(), 'Missing prior lessons'
 hub=page(path/'index.html')

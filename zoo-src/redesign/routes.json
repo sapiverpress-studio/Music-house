@@ -1,0 +1,410 @@
+[
+  {
+    "id": "p05",
+    "path": "/zoo/p05/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p05/",
+    "page": 5,
+    "title": "Make a big elephant sound",
+    "kind": "piano"
+  },
+  {
+    "id": "p07",
+    "path": "/zoo/p07/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p07/",
+    "page": 7,
+    "title": "Make the tiniest mouse sound",
+    "kind": "piano"
+  },
+  {
+    "id": "p09",
+    "path": "/zoo/p09/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p09/",
+    "page": 9,
+    "title": "Are you an elephant or a mouse?",
+    "kind": "piano"
+  },
+  {
+    "id": "p11",
+    "path": "/zoo/p11/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p11/",
+    "page": 11,
+    "title": "Get the train moving",
+    "kind": "sequence"
+  },
+  {
+    "id": "p13",
+    "path": "/zoo/p13/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p13/",
+    "page": 13,
+    "title": "Slow for the tunnel",
+    "kind": "sequence"
+  },
+  {
+    "id": "p15",
+    "path": "/zoo/p15/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p15/",
+    "page": 15,
+    "title": "Chuff out into daylight",
+    "kind": "sequence"
+  },
+  {
+    "id": "p19",
+    "path": "/zoo/p19/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p19/",
+    "page": 19,
+    "title": "Penguin pause",
+    "kind": "sequence"
+  },
+  {
+    "id": "p21",
+    "path": "/zoo/p21/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p21/",
+    "page": 21,
+    "title": "Step, step, rest",
+    "kind": "sequence"
+  },
+  {
+    "id": "p23",
+    "path": "/zoo/p23/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p23/",
+    "page": 23,
+    "title": "Two little quacks",
+    "kind": "sequence"
+  },
+  {
+    "id": "p27",
+    "path": "/zoo/p27/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p27/",
+    "page": 27,
+    "title": "Sparrow high, lion low",
+    "kind": "piano"
+  },
+  {
+    "id": "p29",
+    "path": "/zoo/p29/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p29/",
+    "page": 29,
+    "title": "Find the lion again",
+    "kind": "piano"
+  },
+  {
+    "id": "p31",
+    "path": "/zoo/p31/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p31/",
+    "page": 31,
+    "title": "Follow the two dots",
+    "kind": "piano"
+  },
+  {
+    "id": "p35",
+    "path": "/zoo/p35/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p35/",
+    "page": 35,
+    "title": "Make your tune climb",
+    "kind": "piano"
+  },
+  {
+    "id": "p37",
+    "path": "/zoo/p37/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p37/",
+    "page": 37,
+    "title": "Stay or step down?",
+    "kind": "piano"
+  },
+  {
+    "id": "p39",
+    "path": "/zoo/p39/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p39/",
+    "page": 39,
+    "title": "Back where we began",
+    "kind": "piano"
+  },
+  {
+    "id": "p43",
+    "path": "/zoo/p43/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p43/",
+    "page": 43,
+    "title": "One after the other, then together",
+    "kind": "piano"
+  },
+  {
+    "id": "p45",
+    "path": "/zoo/p45/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p45/",
+    "page": 45,
+    "title": "Three sounds together",
+    "kind": "piano"
+  },
+  {
+    "id": "p47",
+    "path": "/zoo/p47/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p47/",
+    "page": 47,
+    "title": "Watch for Bea’s nod",
+    "kind": "cue"
+  },
+  {
+    "id": "p51",
+    "path": "/zoo/p51/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p51/",
+    "page": 51,
+    "title": "Waddle and swim",
+    "kind": "piano"
+  },
+  {
+    "id": "p53",
+    "path": "/zoo/p53/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p53/",
+    "page": 53,
+    "title": "Footprints or a wave?",
+    "kind": "piano"
+  },
+  {
+    "id": "p57",
+    "path": "/zoo/p57/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p57/",
+    "page": 57,
+    "title": "Penguin twice",
+    "kind": "phrase"
+  },
+  {
+    "id": "p59",
+    "path": "/zoo/p59/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p59/",
+    "page": 59,
+    "title": "Hold the last sound",
+    "kind": "cue"
+  },
+  {
+    "id": "p61",
+    "path": "/zoo/p61/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/p61/",
+    "page": 61,
+    "title": "Find the penguin sound",
+    "kind": "sequence"
+  },
+  {
+    "id": "e01",
+    "path": "/zoo/e01/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e01/",
+    "page": 16,
+    "title": "The train sets off",
+    "kind": "sequence"
+  },
+  {
+    "id": "e02",
+    "path": "/zoo/e02/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e02/",
+    "page": 16,
+    "title": "Slow for the tunnel",
+    "kind": "sequence"
+  },
+  {
+    "id": "e03",
+    "path": "/zoo/e03/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e03/",
+    "page": 17,
+    "title": "Four slow, four quick",
+    "kind": "sequence"
+  },
+  {
+    "id": "e04",
+    "path": "/zoo/e04/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e04/",
+    "page": 17,
+    "title": "Into and out of the tunnel",
+    "kind": "sequence"
+  },
+  {
+    "id": "e05",
+    "path": "/zoo/e05/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e05/",
+    "page": 24,
+    "title": "Quiet on three",
+    "kind": "sequence"
+  },
+  {
+    "id": "e06",
+    "path": "/zoo/e06/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e06/",
+    "page": 24,
+    "title": "Move the rest",
+    "kind": "sequence"
+  },
+  {
+    "id": "e07",
+    "path": "/zoo/e07/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e07/",
+    "page": 25,
+    "title": "Tap, two quacks, rest",
+    "kind": "sequence"
+  },
+  {
+    "id": "e08",
+    "path": "/zoo/e08/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e08/",
+    "page": 25,
+    "title": "Two quacks first",
+    "kind": "sequence"
+  },
+  {
+    "id": "e09",
+    "path": "/zoo/e09/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e09/",
+    "page": 32,
+    "title": "Three sounds climbing",
+    "kind": "piano"
+  },
+  {
+    "id": "e10",
+    "path": "/zoo/e10/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e10/",
+    "page": 32,
+    "title": "A sparrow and a lion",
+    "kind": "piano"
+  },
+  {
+    "id": "e11",
+    "path": "/zoo/e11/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e11/",
+    "page": 33,
+    "title": "Lion first, sparrow next",
+    "kind": "piano"
+  },
+  {
+    "id": "e12",
+    "path": "/zoo/e12/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e12/",
+    "page": 33,
+    "title": "Sparrow first, lion next",
+    "kind": "piano"
+  },
+  {
+    "id": "e13",
+    "path": "/zoo/e13/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e13/",
+    "page": 40,
+    "title": "Climb and come back",
+    "kind": "piano"
+  },
+  {
+    "id": "e14",
+    "path": "/zoo/e14/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e14/",
+    "page": 40,
+    "title": "Up, down, stay",
+    "kind": "piano"
+  },
+  {
+    "id": "e15",
+    "path": "/zoo/e15/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e15/",
+    "page": 41,
+    "title": "Which way did it go?",
+    "kind": "piano"
+  },
+  {
+    "id": "e16",
+    "path": "/zoo/e16/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e16/",
+    "page": 41,
+    "title": "Two endings",
+    "kind": "piano"
+  },
+  {
+    "id": "e17",
+    "path": "/zoo/e17/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e17/",
+    "page": 48,
+    "title": "Apart or together?",
+    "kind": "piano"
+  },
+  {
+    "id": "e18",
+    "path": "/zoo/e18/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e18/",
+    "page": 48,
+    "title": "One sound joins another",
+    "kind": "piano"
+  },
+  {
+    "id": "e19",
+    "path": "/zoo/e19/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e19/",
+    "page": 49,
+    "title": "Nod to the players",
+    "kind": "cue"
+  },
+  {
+    "id": "e20",
+    "path": "/zoo/e20/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e20/",
+    "page": 49,
+    "title": "A bigger ending",
+    "kind": "piano"
+  },
+  {
+    "id": "e21",
+    "path": "/zoo/e21/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e21/",
+    "page": 54,
+    "title": "Short or connected?",
+    "kind": "piano"
+  },
+  {
+    "id": "e22",
+    "path": "/zoo/e22/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e22/",
+    "page": 54,
+    "title": "Swim smoothly",
+    "kind": "piano"
+  },
+  {
+    "id": "e23",
+    "path": "/zoo/e23/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e23/",
+    "page": 55,
+    "title": "Find the space",
+    "kind": "piano"
+  },
+  {
+    "id": "e24",
+    "path": "/zoo/e24/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e24/",
+    "page": 55,
+    "title": "Waddle, then hum a swim",
+    "kind": "piano"
+  },
+  {
+    "id": "e25",
+    "path": "/zoo/e25/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e25/",
+    "page": 62,
+    "title": "Repeat your penguin pattern",
+    "kind": "pattern"
+  },
+  {
+    "id": "e26",
+    "path": "/zoo/e26/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e26/",
+    "page": 62,
+    "title": "Then the lion comes in",
+    "kind": "phrase"
+  },
+  {
+    "id": "e27",
+    "path": "/zoo/e27/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e27/",
+    "page": 63,
+    "title": "Put the zoo trip in order",
+    "kind": "phrase"
+  },
+  {
+    "id": "e28",
+    "path": "/zoo/e28/",
+    "url": "https://henandbeas-musichouse.netlify.app/zoo/e28/",
+    "page": 63,
+    "title": "Release together",
+    "kind": "cue"
+  }
+]

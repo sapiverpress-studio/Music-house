@@ -1,12 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4ead5"><title>Music House Keyboard — Hen & Bea's Music House</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../zoo/assets/piano-embed.css"><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4ead5"><title>Music House Keyboard — Hen &amp; Bea's Music House</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../zoo/assets/piano-embed.css"><link rel="stylesheet" href="./room-piano.css"><script>
   if (window.parent !== window) {
     const zooPane = new URLSearchParams(location.search).get('zoo');
     if (zooPane === 'volume' || zooPane === 'piano') document.documentElement.dataset.zooPiano = zooPane;
   }
 </script></head>
 <body data-page="keyboard" data-base="../"><header class="site-header">
-  <a class="brand" href="../index.html" aria-label="Hen and Bea's Music House home"><span class="brand-mark">♫</span><span>Hen & Bea's Music House</span></a>
-  <nav aria-label="Main navigation"><a data-nav="home" href="../index.html">Home</a><a data-nav="explore" href="../explore.html">Explore</a><a data-nav="keyboard" href="./">Keyboard</a><a data-nav="maker" href="../music-maker.html">Music Maker</a><a data-nav="grownups" href="../grownups.html">Grown-ups</a></nav>
+  <a class="brand" href="../index.html" aria-label="Hen and Bea's Music House home"><span class="brand-mark">♫</span><span>Hen &amp; Bea's Music House</span></a>
+  <nav aria-label="Main navigation"><a data-nav="home" href="/">Home</a><a href="/music-stories/">Stories</a><a data-nav="keyboard" href="/keyboard/">Piano</a><a data-nav="maker" href="/music-maker.html">Music Maker</a><a data-nav="grownups" href="/grownups.html">Grown-ups</a><a href="https://suite.sapiverpress.co.uk/shop/">Shop</a></nav>
 </header>
 <main>
 <section class="page-hero compact keyboard-hero"><script data-shop-return>
@@ -23,7 +23,7 @@
   back.textContent = '← Back to Hen & Bea Shop';
   document.currentScript.before(back);
 })();
-</script><p class="eyebrow">Play the Music House</p><h1>Interactive keyboard</h1><p>Hear the same musical ideas Hen and Bea meet in the book. Start with free play, then try short games for note names, steps and skips, tones and semitones, and the C-major tonic triad.</p></section>
+</script><div><p class="eyebrow">THE PIANO ROOM</p><h1>Let’s play the piano!</h1><p>Touch a key. Try two at once, or choose a game.</p><p><strong>Choose a sound and make some music!</strong></p></div><img class="piano-room-art" src="/music-stories/assets/story-5.webp" alt="Hen, Bea and Miss Pitch in the Music House piano room"></section>
 <section class="section keyboard-section" style="padding-top:26px">
   <div class="keyboard-card">
     <div class="keyboard-mode-tabs" role="tablist" aria-label="Keyboard games">
@@ -35,10 +35,11 @@
     </div>
 
     <div class="piano-console">
-      <div class="piano-console-head"><span class="piano-wordmark">Hen & Bea's Music House</span><span class="piano-model">Practice Piano</span><button class="piano-fullscreen-button" id="pianoFullscreen" type="button" aria-pressed="false">Full screen</button></div>
+      <div class="piano-console-head"><span class="piano-wordmark">Hen &amp; Bea's Music House</span><span class="piano-model" id="pianoModel">Acoustic Grand Piano</span><button class="piano-fullscreen-button" id="pianoFullscreen" type="button" aria-pressed="false">Full screen</button></div>
+      <div class="instrument-picker"><label for="instrumentSelect">Choose a sound</label><select id="instrumentSelect"><option value="grand">Grand piano</option><option value="electric">Electric piano</option><option value="organ">Organ</option><option value="bells">Music box</option><option value="strings">Strings</option></select><small>Play the same notes with different sounds.</small></div>
       <div class="keyboard-controls" aria-label="Keyboard sound controls">
         <label class="volume-control" for="keyboardVolume"><strong>Keyboard volume</strong><input id="keyboardVolume" type="range" min="55" max="180" step="5" value="135"><span id="keyboardVolumeValue">135%</span></label>
-        <label class="sustain-control"><input id="sustainToggle" type="checkbox"><span><strong>Sustain pedal</strong><small>Let go of a key and keep its sound ringing. Switch off to release.</small></span></label>
+        <label class="sustain-control"><input id="sustainToggle" type="checkbox" checked><span><strong>Sustain pedal</strong><small>Let go of a key and keep its sound ringing. Switch off to release.</small></span></label>
       </div>
       <p class="volume-note">The slider raises the website's output. Your phone's media volume still sets the final maximum.</p>
       <div class="piano-keybed">
@@ -59,6 +60,6 @@
     </div>
   </div>
 </section>
-<section class="section" style="padding-top:10px"><div class="section-heading"><p class="eyebrow">Book connection</p><h2>Use it after the matching chapter</h2><p>The keyboard is deliberately limited to ideas already introduced in <em>Hen & Bea Invite You to the Music House</em>. It reinforces the book; it does not add a separate piano curriculum.</p></div><div class="intro-card-grid"><article class="intro-card"><span class="big-icon">🔤</span><h3>Chapters 5–6</h3><p>Find note names, then hear steps and skips.</p></article><article class="intro-card"><span class="big-icon">↔</span><h3>Chapter 7</h3><p>Compare the tiny semitone with the larger tone.</p></article><article class="intro-card"><span class="big-icon">🏠</span><h3>Chapters 8–9</h3><p>Hear C as home, then build the C–E–G tonic triad.</p></article></div></section>
+<details class="keyboard-room-grownups"><summary>For grown-ups: how to use the piano with the downloads</summary><div class="section-heading"><p class="eyebrow">Book connection</p><h2>Play alongside Hen &amp; Bea’s music stories</h2><p>These free play tools reinforce musical discoveries in the seven books. Explore the matching story room for guided activities and use this keyboard whenever the story asks you to play. No instrument at home is needed.</p></div><div class="intro-card-grid"><article class="intro-card"><span class="big-icon">🔤</span><h3>The Lost Note</h3><p>Find note names and hear higher and lower pitches.</p></article><article class="intro-card"><span class="big-icon">↔</span><h3>Four Ways Home</h3><p>Compare tones and semitones as you explore scales.</p></article><article class="intro-card"><span class="big-icon">🏠</span><h3>The Chord That Brought Them Home</h3><p>Hear C as home, then build the C–E–G tonic triad.</p></article></div><p><a href="/music-stories/">Find the matching story and guided activity</a>.</p></details>
 </main>
-<footer><strong>Hen & Bea's Music House</strong><span>Interactive keyboard · music companion</span></footer><script src="../app.js"></script><script src="../keyboard.js"></script></body></html>
+<footer><strong>Hen &amp; Bea's Music House</strong><span>Interactive keyboard · music companion</span><small>Piano recordings: <a href="https://github.com/Tonejs/audio/tree/master/salamander" target="_blank" rel="noopener">Salamander Grand Piano (Yamaha C5)</a> by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Selected compressed samples, pitch-shifted in playback. Other instrument voices are synthesised.</small></footer><script src="../app.js"></script><script src="../keyboard.js"></script></body></html>

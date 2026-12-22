@@ -1,4 +1,4 @@
- what you noticed before playing it again.'},n===2?4300:2600);
+n.'},n===2?4300:2600);
 }
 
 function gamePanel(c){
@@ -35,4 +35,6 @@ function answerSimple(n,ok,explanation){ const fb=$('#gameFeedback'); if(!fb)ret
 function initPulseGame(n){
   const dots=$('#pulseDots'); dots.innerHTML=Array.from({length:8},(_,i)=>`<span class="pulse-dot" data-i="${i}"></span>`).join(''); let taps=[],ready=false;
   $('#pulseStart').addEventListener('click',()=>{taps=[];ready=false;$('#gameFeedback').textContent='Listen to four guide beats…';for(let i=0;i<4;i++){clickBeat(i*.5,i===0);setTimeout(()=>{if(i===3){ready=true;$('#gameFeedback').textContent='Now keep it going — tap eight even beats.'}},i*500+520)}});
-  $('#tapPad').addEventListener('click',()=>{if(!ready){$('#gameFeedback').textContent='Press “Start guide beats” first.';return;}taps.push(performance.now());const i=taps.length-1;document.querySelector(`.pulse-dot[data-i="${i}"]`)?.classList.add('on');clickBeat();if(taps.length===8){ready=false;const intervals=taps.slice(1).map((t,i)=>t-taps[i]);const avg=intervals.reduce((a,b)=>a+b,0)/intervals.length;const mad=intervals.reduce((a,b)=>a+Math.abs(b-avg),0)/intervals.length;const score=Math.max(0,Math.min(100,Math.round(100-(mad/avg)*180)));$('#tapMeter').style.width=score+'%';$('#gameFeedback').textContent=score>=75?`Strong steady pulse — ${score}% consistency.`:`Good try — ${score}% consistency. Try once more and ke
+  $('#tapPad').addEventListener('click',()=>{if(!ready){$('#gameFeedback').textContent='Press “Start guide beats” first.';return;}taps.push(performance.now());const i=taps.length-1;document.querySelector(`.pulse-dot[data-i="${i}"]`)?.classList.add('on');clickBeat();if(taps.length===8){ready=false;const intervals=taps.slice(1).map((t,i)=>t-taps[i]);const avg=intervals.reduce((a,b)=>a+b,0)/intervals.length;const mad=intervals.reduce((a,b)=>a+Math.abs(b-avg),0)/intervals.length;const score=Math.max(0,Math.min(100,Math.round(100-(mad/avg)*180)));$('#tapMeter').style.width=score+'%';$('#gameFeedback').textContent=score>=75?`Strong steady pulse — ${score}% consistency.`:`Good try — ${score}% consistency. Try once more and keep the spaces even.`;if(score>=75)markGame(n);}});
+}
+function initGrouping(n){ let answer=3; $('#groupPlay').addEventListener('click',()=>{answer=[2,3,4][M

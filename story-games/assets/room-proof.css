@@ -1,0 +1,42 @@
+/* Private Penguin Pause room design. Only the classed proof page gets these overrides. */
+.music-room-proof{--ink:#253b33;--accent:#315b56;--pale:#e5efe4;--paper:#fff8e7;--page:#eee1c4;background:#eee1c4 url("story-2.webp") center / cover fixed;}
+.music-room-proof::before{content:"";position:fixed;inset:0;background:rgba(239,225,195,.68);z-index:-1;}
+.music-room-proof .top{background:#fdf5e2;border-bottom:3px solid #5a422d;}
+.music-room-proof .badge{background:#315b56;border-radius:50%}
+.music-room-proof .exercise{max-width:76rem;width:min(calc(100% - 2.4rem),76rem)}
+.music-room-proof .path{background:#fff8e9e6;border:1px solid #b8a582;padding:.45rem .8rem;border-radius:.35rem;display:inline-flex;margin:.2rem 0 .75rem;}
+.room-stage{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);border:3px solid #795838;border-radius:1.1rem;overflow:hidden;background:#f9efd9;box-shadow:0 10px 26px #48301e30,0 3px 0 #987456;}
+.music-room-proof .activity-title{border:0;border-radius:0;display:flex;flex-direction:column;background:#263b37;min-height:0;position:relative;isolation:isolate;justify-content:flex-start;border-right:3px solid #785a3c;}
+.music-room-proof .activity-title::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#22372e00 45%,#20352c44 100%);pointer-events:none;z-index:-1;}
+.music-room-proof .activity-title .herocopy{padding:1.1rem 1.45rem 1.05rem;background:#315b56;border-bottom:3px solid #c8a875;color:#fff9e8;position:relative;z-index:1}
+.music-room-proof .activity-title h1{font-size:clamp(1.9rem,3.3vw,2.8rem);letter-spacing:0}
+.music-room-proof .activity-title .eyebrow{color:#f2d9a3;font-size:.78rem}
+.music-room-proof .room-caption{font-size:1.08rem;margin:.1rem 0 0;color:#fff9e5}
+.music-room-proof .activity-title img{flex:1 1 auto;width:100%;min-height:0;height:auto;object-fit:cover;object-position:50% 45%;display:block;aspect-ratio:3/2}
+.music-room-proof .inplay{margin:0;border:0;border-radius:0;padding:clamp(.95rem,2.4vw,1.65rem);background:linear-gradient(90deg,#ead7b75c 0%,#fff8e7 3.8%,#fff8e7 96%,#ead7b74f 100%);position:relative;display:flex;flex-direction:column;justify-content:center}
+.activity-kicker{font-size:clamp(1.5rem,2.65vw,2.1rem);color:#244e45;margin:0 0 .6rem;font-weight:700;}
+.music-room-proof .action-header{gap:.35rem;margin-bottom:.6rem;flex-wrap:wrap;align-items:center;}
+.music-room-proof .progress{background:#e7ebcf;padding:.32rem .65rem;border-radius:3rem;color:#314d32;font-size:.85rem}
+.music-room-proof .sound-controls button,.music-room-proof #another{font-size:.82rem;background:#fffcf3;min-height:44px;border-color:#b9aa88;padding:.36rem .65rem}
+.music-room-proof .instructions{font-size:1.12rem;line-height:1.4;font-weight:700;margin-bottom:.6rem;}
+.music-room-proof .strip{font-weight:400;font-size:.94rem;color:#4a5850;margin:.1rem 0 .35rem;}
+.music-room-proof .tool>.row:first-of-type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.3rem 0 .9rem}
+.music-room-proof .pulse{font-size:clamp(.85rem,1.7vw,1.06rem);min-width:0;min-height:7rem;display:flex;gap:.4rem;flex-direction:column;justify-content:center;align-items:center;border:2px solid #c7ac7c;border-radius:.9rem  .9rem .25rem .25rem;background:linear-gradient(180deg,#f5e3b9,#ead29b);box-shadow:0 3px 0 #9d7744;text-align:center;padding:.5rem .2rem;}
+.music-room-proof .pulse::before{content:"";display:block;width:2.65rem;height:3rem;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2072'%3E%3Cg%20fill='%23694b2e'%3E%3Cellipse%20cx='20'%20cy='43'%20rx='10'%20ry='16'%20transform='rotate(-24%2020%2043)'/%3E%3Ccircle%20cx='12'%20cy='22'%20r='4'/%3E%3Ccircle%20cx='21'%20cy='19'%20r='4'/%3E%3Ccircle%20cx='30'%20cy='24'%20r='4'/%3E%3Cellipse%20cx='47'%20cy='30'%20rx='9'%20ry='14'%20transform='rotate(20%2047%2030)'/%3E%3Ccircle%20cx='40'%20cy='12'%20r='3.5'/%3E%3Ccircle%20cx='48'%20cy='10'%20r='3.5'/%3E%3Ccircle%20cx='56'%20cy='15'%20r='3.5'/%3E%3C/g%3E%3C/svg%3E")}
+.music-room-proof .pulse:last-child{background:linear-gradient(180deg,#d8e7dc,#c4ddce);border-color:#8bb6a8;box-shadow:0 3px 0 #558e7c}
+.music-room-proof .pulse:last-child::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2072'%3E%3Crect%20x='16'%20y='13'%20width='12'%20height='46'%20rx='3'%20fill='%232b6a64'/%3E%3Crect%20x='36'%20y='13'%20width='12'%20height='46'%20rx='3'%20fill='%232b6a64'/%3E%3C/svg%3E")}
+.music-room-proof .pulse.active{background:#e4efbd;outline:4px solid #3e765d;outline-offset:-4px;box-shadow:0 4px 0 #42735b;transform:translateY(-3px)}
+.music-room-proof .penguin-actions{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.6rem 0!important;align-items:stretch;}
+.music-room-proof .penguin-actions button{font-size:1.06rem;min-height:60px;padding:.55rem .4rem;border:2px solid #7b592f;border-radius:.75rem;box-shadow:0 3px 0 #a17b49;background:#e7ba73;color:#322817;}
+.music-room-proof .penguin-actions button:first-child{grid-column:1/-1;background:#fff9e7;border-color:#6b9a87;box-shadow:0 3px 0 #7c9e8e;min-height:48px;color:#214940}
+.music-room-proof .penguin-actions button:last-child{background:#315b56;border-color:#22483e;box-shadow:0 3px 0 #193e35;color:#fff9e9}
+.music-room-proof .penguin-actions button:active{transform:translateY(2px);box-shadow:0 1px 0 #826945}
+.music-room-proof .status{font-size:.98rem;min-height:3.3rem;line-height:1.35;margin:.65rem 0 0;border:1px solid #b9c6a4;border-left:4px solid #548272;background:#e9efdc;border-radius:.55rem;padding:.65rem .75rem}
+.music-room-proof .parent{background:#fff8e8;border:2px solid #b29469;border-radius:.6rem;margin-top:1rem}
+.music-room-proof .parent summary{font-size:1.04rem;color:#234a43;}
+.music-room-proof .nav-activity .link{background:#315b56;border-color:#264c42;color:#fff9e6}
+.music-room-proof .foot{background:#f9efd9e8}
+@media(max-width:840px){.room-stage{grid-template-columns:1fr}.music-room-proof .activity-title{border-right:0;border-bottom:3px solid #785a3c;display:grid;grid-template-columns:1fr 1fr}.music-room-proof .activity-title .herocopy{border-bottom:0;display:flex;flex-direction:column;justify-content:center}.music-room-proof .activity-title img{aspect-ratio:3/2;width:100%;height:100%;object-fit:cover}}
+@media(max-width:520px){.music-room-proof .exercise{width:calc(100% - 1rem);padding-top:.3rem}.music-room-proof .path{font-size:.76rem;padding:.25rem .45rem;margin:.14rem 0 .4rem}.room-stage{border-width:2px;border-radius:.75rem}.music-room-proof .activity-title{display:flex}.music-room-proof .activity-title .herocopy{padding:.58rem .8rem .65rem;border-bottom:2px solid #c8a875}.music-room-proof .activity-title h1{font-size:1.66rem;line-height:1.05}.music-room-proof .activity-title img{aspect-ratio:3/2;object-position:50% 50%;height:auto}.music-room-proof .room-caption{font-size:.85rem}.music-room-proof .activity-title .eyebrow{font-size:.65rem;margin-bottom:.25rem}.music-room-proof .inplay{padding:.75rem}.music-room-proof .activity-kicker{font-size:1.4rem;margin-bottom:.3rem}.music-room-proof .instructions{font-size:1.02rem}.music-room-proof .pulse{min-height:5.15rem;font-size:.78rem;gap:.1rem}.music-room-proof .pulse::before{width:2rem;height:2.25rem}.music-room-proof .tool>.row:first-of-type{gap:.4rem}.music-room-proof .penguin-actions button{min-height:52px}.music-room-proof .sound-controls button{padding:.28rem .4rem;font-size:.77rem}}
+@media(max-width:355px){.music-room-proof .action-header{justify-content:center}.music-room-proof .activity-title .herocopy{padding:.52rem .55rem}.music-room-proof .inplay{padding:.5rem}.music-room-proof .pulse{font-size:.73rem}.music-room-proof .pulse::before{width:1.7rem}.music-room-proof .tool>.row:first-of-type{gap:.3rem}}
+@media(prefers-reduced-motion:reduce){.music-room-proof .pulse.active,.music-room-proof .penguin-actions button:active{transform:none}}

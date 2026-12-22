@@ -1,0 +1,5 @@
+Salamander Grand Piano V2 — Yamaha C5 recorded by Alexander Holm.
+Source distribution: Tone.js audio collection, https://github.com/Tonejs/audio/tree/master/salamander
+Original source information: https://github.com/Tonejs/audio/blob/master/salamander/README
+License: Creative Commons Attribution 3.0 (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+Downloaded subset (9 files) of the compressed MP3 distribution. In-browser playback transposes the nearest sample, lightly compensates root level and applies a note-off fade.
