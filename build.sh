@@ -6,6 +6,7 @@ cp index.html explore.html grownups.html music-maker.html dist/
 cp -R lessons keyboard piano-samples dist/
 cp -R zoo-src/redesign dist/zoo
 cp -R story-games dist/music-stories
+cp -R rhythm-static dist/rhythm
 cat src-chunks/app.js.part* > dist/app.js
 cat src-chunks/styles.css.part* > dist/styles.css
 cat src-chunks/keyboard.js.part* > dist/keyboard.js
