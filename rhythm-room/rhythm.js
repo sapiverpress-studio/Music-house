@@ -1,0 +1,26 @@
+const patterns=await fetch('patterns.json').then(r=>{if(!r.ok)throw Error('Rhythm library unavailable');return r.json()});
+const byId=Object.fromEntries(patterns.map(p=>[p.id,p]));const $=id=>document.getElementById(id);const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+let level=0,bar=[],score=0,correct=false,question=null,previous=null,ac=null,muted=false,voices=[],timers=[],epoch=0;
+const bank=()=>patterns.filter(p=>p.level<=level&&!p.silent);
+const choices=()=>patterns.filter(p=>p.level<=level);
+const interval=()=>60/Number($('tempo').value);
+const stop=()=>{epoch++;for(const t of timers)clearTimeout(t);timers=[];for(const v of voices){try{v.stop()}catch{}}voices=[];document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));};
+const later=(fn,ms)=>timers.push(setTimeout(fn,Math.max(0,ms)));
+async function audio(){if(muted)return null;try{ac ||= new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();return ac}catch{return null}}
+function click(t,accent=false){if(!ac||muted)return;const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(accent?240:370,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(accent?.16:.09,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(ac.destination);voices.push(o);o.start(t);o.stop(t+.1);o.onended=()=>{voices=voices.filter(x=>x!==o);o.disconnect();g.disconnect()}}
+function flash(e,from,seconds){if(!e)return;later(()=>e.classList.add('active'),from*1000);later(()=>e.classList.remove('active'),(from+Math.min(seconds,.13))*1000)}
+async function play(seq,els=[],mystery=false){stop();const current=epoch;const context=await audio();if(current!==epoch)return;const gap=interval(),lead=.12;let time=context?.currentTime??0;let relat=lead;for(let i=0;i<seq.length;i++){const p=seq[i],e=els[i];let off=0;if(!p.silent){for(const tick of p.ticks){if(context)click(time+relat+off,off===0);flash(mystery?$('pulse'):e,relat+off,gap*tick/12);off+=gap*tick/12}}else if(e){flash(e,relat,gap)}relat+=gap}later(()=>{document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'))},(relat+.1)*1000)}
+function image(p){const i=mk('img');i.src='notation/'+p.id+'.svg';i.alt=p.label;i.draggable=false;return i}
+function setLevel(n){stop();level=n;document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.level)===n)));renderCards();bar=[];renderBar();newQuestion();}
+function renderCards(){$('cards').replaceChildren();$('build-cards').replaceChildren();for(const p of choices()){const b=mk('button',null,'rhythm-card');b.type='button';b.append(mk('strong',p.syllables.length?p.syllables.join(' · '):'Quiet'),image(p),mk('small',p.label));b.onclick=()=>play([p],[b]);$('cards').append(b);const c=mk('button',p.word);c.type='button';c.onclick=()=>{if(bar.length<4){bar.push(p);renderBar()}};$('build-cards').append(c)}}
+function shuffle(xs){const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newQuestion(){stop();correct=false;const possible=bank().filter(p=>p.id!==previous);question=shuffle(possible.length?possible:bank())[0];previous=question.id;const opts=shuffle([question,...shuffle(bank().filter(p=>p.id!==question.id)).slice(0,2)]);$('choices').replaceChildren();$('feedback').textContent='Listen to the mystery rhythm.';$('next').disabled=true;for(const p of opts){const b=mk('button',p.word);b.type='button';b.onclick=()=>{if(correct)return;if(p.id===question.id){correct=true;score++;b.classList.add('correct');$('score').textContent=score+' correct';$('feedback').textContent='Well done! '+p.label+'.';$('next').disabled=false;for(const x of $('choices').children)x.disabled=true}else{b.classList.add('wrong');$('feedback').textContent='Try again. Listen to the number and spacing of sounds.'}};$('choices').append(b)}}
+function renderBar(){$('bar').replaceChildren();for(let i=0;i<4;i++){const p=bar[i],e=mk('div',null,'beat'+(p?' full':''));e.append(mk('small','Beat '+(i+1)));if(p)e.append(image(p),mk('small',p.word));else e.append(mk('span','+'));$('bar').append(e)}$('play-bar').disabled=bar.length!==4;$('undo').disabled=!bar.length;$('clear').disabled=!bar.length;$('bar-status').textContent=bar.length===4?'Your four-beat rhythm is ready!':bar.length+' of 4 beats chosen.'}
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>setLevel(Number(b.dataset.level)));
+$('tempo').oninput=()=>{$('speed').value=$('tempo').value;stop()};
+$('mute').onclick=()=>{muted=!muted;stop();$('mute').setAttribute('aria-pressed',String(muted));$('mute').textContent=muted?'Unmute sound':'Mute sound'};
+$('stop').onclick=stop;$('listen').onclick=()=>play([question],[],true);$('next').onclick=newQuestion;
+$('play-bar').onclick=()=>play(bar,[...$('bar').children]);$('undo').onclick=()=>{stop();bar.pop();renderBar()};$('clear').onclick=()=>{stop();bar=[];renderBar()};
+$('tap').onclick=async()=>{if(!muted){const ctx=await audio();if(ctx)click(ctx.currentTime+.01,true)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+setLevel(0);
