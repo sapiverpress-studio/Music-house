@@ -1,0 +1,712 @@
+{
+  "patterns": {
+    "q": {
+      "ly": "c'4",
+      "ticks": [
+        12
+      ],
+      "label": "crotchet",
+      "silent": false
+    },
+    "e": {
+      "ly": "c'8[ c'8]",
+      "ticks": [
+        6,
+        6
+      ],
+      "label": "two quavers",
+      "silent": false
+    },
+    "r": {
+      "ly": "r4",
+      "ticks": [
+        12
+      ],
+      "label": "crotchet rest",
+      "silent": true
+    },
+    "h": {
+      "ly": "c'2",
+      "ticks": [
+        24
+      ],
+      "label": "minim",
+      "silent": false
+    },
+    "hr": {
+      "ly": "r2",
+      "ticks": [
+        24
+      ],
+      "label": "minim rest",
+      "silent": true
+    },
+    "w": {
+      "ly": "c'1",
+      "ticks": [
+        48
+      ],
+      "label": "semibreve",
+      "silent": false
+    },
+    "s": {
+      "ly": "c'16[ c'16 c'16 c'16]",
+      "ticks": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "label": "four semiquavers",
+      "silent": false
+    },
+    "t": {
+      "ly": "\\tuplet 3/2 { c'8[ c'8 c'8] }",
+      "ticks": [
+        4,
+        4,
+        4
+      ],
+      "label": "quaver triplet",
+      "silent": false
+    },
+    "de": {
+      "ly": "c'8.[ c'16]",
+      "ticks": [
+        9,
+        3
+      ],
+      "label": "dotted quaver, semiquaver",
+      "silent": false
+    },
+    "ed": {
+      "ly": "c'16[ c'8.]",
+      "ticks": [
+        3,
+        9
+      ],
+      "label": "semiquaver, dotted quaver",
+      "silent": false
+    },
+    "ess": {
+      "ly": "c'8[ c'16 c'16]",
+      "ticks": [
+        6,
+        3,
+        3
+      ],
+      "label": "quaver and two semiquavers",
+      "silent": false
+    },
+    "sse": {
+      "ly": "c'16[ c'16 c'8]",
+      "ticks": [
+        3,
+        3,
+        6
+      ],
+      "label": "two semiquavers and quaver",
+      "silent": false
+    },
+    "ses": {
+      "ly": "c'16[ c'8 c'16]",
+      "ticks": [
+        3,
+        6,
+        3
+      ],
+      "label": "semiquaver, quaver, semiquaver",
+      "silent": false
+    },
+    "xt": {
+      "ly": "\\tuplet 6/4 { c'16[ c'16 c'16 c'16 c'16 c'16] }",
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "label": "sextuplet",
+      "silent": false
+    },
+    "dq": {
+      "ly": "c'4.",
+      "ticks": [
+        18
+      ],
+      "label": "dotted crotchet",
+      "silent": false
+    },
+    "dr": {
+      "ly": "r4.",
+      "ticks": [
+        18
+      ],
+      "label": "dotted crotchet rest",
+      "silent": true
+    },
+    "eee": {
+      "ly": "c'8[ c'8 c'8]",
+      "ticks": [
+        6,
+        6,
+        6
+      ],
+      "label": "three quavers in compound time",
+      "silent": false
+    },
+    "qe": {
+      "ly": "c'4 c'8",
+      "ticks": [
+        12,
+        6
+      ],
+      "label": "crotchet and quaver",
+      "silent": false
+    },
+    "eq": {
+      "ly": "c'8 c'4",
+      "ticks": [
+        6,
+        12
+      ],
+      "label": "quaver and crotchet",
+      "silent": false
+    },
+    "six": {
+      "ly": "c'16[ c'16 c'16 c'16 c'16 c'16]",
+      "ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "label": "six semiquavers in compound time",
+      "silent": false
+    }
+  },
+  "exercises": [
+    {
+      "id": "walking-beat",
+      "title": "Hen\u2019s steady steps",
+      "level": "Start here",
+      "meter": "4/4",
+      "bpm": 68,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "One clap per beat. Keep going even when the printed pattern is simple.",
+      "bars": [
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "quiet-mouse",
+      "title": "The quiet mouse",
+      "level": "Start here",
+      "meter": "4/4",
+      "bpm": 66,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Clap each crotchet; keep counting silently through the rests.",
+      "bars": [
+        [
+          "q",
+          "q",
+          "r",
+          "q"
+        ],
+        [
+          "q",
+          "r",
+          "q",
+          "q"
+        ],
+        [
+          "r",
+          "q",
+          "q",
+          "r"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "r"
+        ]
+      ]
+    },
+    {
+      "id": "apple-pairs",
+      "title": "Bea\u2019s apple pairs",
+      "level": "Start here",
+      "meter": "4/4",
+      "bpm": 68,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Two quavers fit inside one steady beat.",
+      "bars": [
+        [
+          "q",
+          "e",
+          "q",
+          "q"
+        ],
+        [
+          "e",
+          "q",
+          "e",
+          "q"
+        ],
+        [
+          "q",
+          "e",
+          "e",
+          "r"
+        ],
+        [
+          "e",
+          "q",
+          "q",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "two-step",
+      "title": "Two-step march",
+      "level": "Start here",
+      "meter": "2/4",
+      "bpm": 72,
+      "beatTicks": 12,
+      "beatCount": 2,
+      "description": "Count one, two. Stay in step with the beat.",
+      "bars": [
+        [
+          "q",
+          "e"
+        ],
+        [
+          "e",
+          "q"
+        ],
+        [
+          "q",
+          "r"
+        ],
+        [
+          "e",
+          "e"
+        ]
+      ]
+    },
+    {
+      "id": "three-step",
+      "title": "Three little dancers",
+      "level": "Start here",
+      "meter": "3/4",
+      "bpm": 66,
+      "beatTicks": 12,
+      "beatCount": 3,
+      "description": "Count one, two, three. Feel the beginning of every bar.",
+      "bars": [
+        [
+          "q",
+          "q",
+          "e"
+        ],
+        [
+          "e",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "r",
+          "e"
+        ],
+        [
+          "e",
+          "e",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "hold",
+      "title": "Long sounds and quiet",
+      "level": "Growing confidence",
+      "meter": "4/4",
+      "bpm": 66,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "For a minim, hold a sound for two beats if your instrument can sustain it. On a drum, tap once and wait.",
+      "bars": [
+        [
+          "h",
+          "q",
+          "e"
+        ],
+        [
+          "q",
+          "q",
+          "hr"
+        ],
+        [
+          "e",
+          "q",
+          "h"
+        ],
+        [
+          "w"
+        ]
+      ]
+    },
+    {
+      "id": "four-fast",
+      "title": "Four quick sounds",
+      "level": "Growing confidence",
+      "meter": "4/4",
+      "bpm": 64,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Fit four semiquavers into one beat.",
+      "bars": [
+        [
+          "s",
+          "q",
+          "e",
+          "q"
+        ],
+        [
+          "q",
+          "s",
+          "q",
+          "e"
+        ],
+        [
+          "e",
+          "r",
+          "s",
+          "q"
+        ],
+        [
+          "s",
+          "e",
+          "q",
+          "r"
+        ]
+      ]
+    },
+    {
+      "id": "little-train",
+      "title": "The little train",
+      "level": "Growing confidence",
+      "meter": "2/4",
+      "bpm": 72,
+      "beatTicks": 12,
+      "beatCount": 2,
+      "description": "Mix even quavers, semiquavers and silence.",
+      "bars": [
+        [
+          "e",
+          "s"
+        ],
+        [
+          "s",
+          "q"
+        ],
+        [
+          "r",
+          "e"
+        ],
+        [
+          "s",
+          "e"
+        ]
+      ]
+    },
+    {
+      "id": "three-even",
+      "title": "Three in one",
+      "level": "Growing confidence",
+      "meter": "3/4",
+      "bpm": 60,
+      "beatTicks": 12,
+      "beatCount": 3,
+      "description": "A triplet fits three equal sounds inside one beat.",
+      "bars": [
+        [
+          "q",
+          "t",
+          "e"
+        ],
+        [
+          "t",
+          "q",
+          "t"
+        ],
+        [
+          "r",
+          "e",
+          "t"
+        ],
+        [
+          "t",
+          "t",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "long-short",
+      "title": "Long and short",
+      "level": "Growing confidence",
+      "meter": "4/4",
+      "bpm": 64,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Listen carefully to the dotted-quaver pairs.",
+      "bars": [
+        [
+          "de",
+          "e",
+          "q",
+          "ed"
+        ],
+        [
+          "q",
+          "ed",
+          "de",
+          "q"
+        ],
+        [
+          "e",
+          "de",
+          "r",
+          "ed"
+        ],
+        [
+          "ed",
+          "q",
+          "de",
+          "e"
+        ]
+      ]
+    },
+    {
+      "id": "mixed-beams",
+      "title": "Mix the quick notes",
+      "level": "Challenge",
+      "meter": "4/4",
+      "bpm": 64,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Three sounds can have different lengths. Follow the beams.",
+      "bars": [
+        [
+          "ess",
+          "sse",
+          "q",
+          "ses"
+        ],
+        [
+          "e",
+          "ses",
+          "ess",
+          "q"
+        ],
+        [
+          "sse",
+          "r",
+          "ses",
+          "e"
+        ],
+        [
+          "ess",
+          "sse",
+          "s",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "six-runs",
+      "title": "Six in a beat",
+      "level": "Challenge",
+      "meter": "4/4",
+      "bpm": 60,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Divide one beat into six equal sounds. Keep the underlying beat steady.",
+      "bars": [
+        [
+          "t",
+          "xt",
+          "q",
+          "e"
+        ],
+        [
+          "xt",
+          "r",
+          "t",
+          "q"
+        ],
+        [
+          "s",
+          "xt",
+          "e",
+          "t"
+        ],
+        [
+          "q",
+          "xt",
+          "t",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "triple-challenge",
+      "title": "A three-beat challenge",
+      "level": "Challenge",
+      "meter": "3/4",
+      "bpm": 68,
+      "beatTicks": 12,
+      "beatCount": 3,
+      "description": "Change subdivisions without losing the three-beat pulse.",
+      "bars": [
+        [
+          "t",
+          "ess",
+          "e"
+        ],
+        [
+          "de",
+          "sse",
+          "r"
+        ],
+        [
+          "xt",
+          "q",
+          "t"
+        ],
+        [
+          "ses",
+          "de",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "rocking-beat",
+      "title": "Gentle rocking",
+      "level": "Challenge",
+      "meter": "6/8",
+      "bpm": 56,
+      "beatTicks": 18,
+      "beatCount": 2,
+      "description": "Feel two big dotted-crotchet beats per bar. Three quavers can fill each big beat.",
+      "bars": [
+        [
+          "dq",
+          "eee"
+        ],
+        [
+          "eee",
+          "dq"
+        ],
+        [
+          "dr",
+          "eee"
+        ],
+        [
+          "eee",
+          "eee"
+        ]
+      ]
+    },
+    {
+      "id": "compound-dance",
+      "title": "Skipping in six-eight",
+      "level": "Challenge",
+      "meter": "6/8",
+      "bpm": 58,
+      "beatTicks": 18,
+      "beatCount": 2,
+      "description": "Keep the two big pulses while the notes change length.",
+      "bars": [
+        [
+          "qe",
+          "eq"
+        ],
+        [
+          "eee",
+          "qe"
+        ],
+        [
+          "eq",
+          "dr"
+        ],
+        [
+          "qe",
+          "eee"
+        ]
+      ]
+    },
+    {
+      "id": "compound-fast",
+      "title": "Six quick sounds",
+      "level": "Challenge",
+      "meter": "6/8",
+      "bpm": 60,
+      "beatTicks": 18,
+      "beatCount": 2,
+      "description": "Six semiquavers fit inside one dotted-crotchet pulse.",
+      "bars": [
+        [
+          "six",
+          "eee"
+        ],
+        [
+          "dq",
+          "six"
+        ],
+        [
+          "eq",
+          "qe"
+        ],
+        [
+          "six",
+          "dr"
+        ]
+      ]
+    }
+  ]
+}
