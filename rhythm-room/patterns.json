@@ -1,0 +1,182 @@
+[
+  {
+    "id": "drum",
+    "word": "Drum",
+    "syllables": [
+      "Drum"
+    ],
+    "ticks": [
+      12
+    ],
+    "ly": "c'4",
+    "level": 0,
+    "label": "One crotchet"
+  },
+  {
+    "id": "apple",
+    "word": "Apple",
+    "syllables": [
+      "Ap",
+      "ple"
+    ],
+    "ticks": [
+      6,
+      6
+    ],
+    "ly": "c'8[ c'8]",
+    "level": 0,
+    "label": "Two quavers"
+  },
+  {
+    "id": "butterfly",
+    "word": "Butterfly",
+    "syllables": [
+      "But",
+      "ter",
+      "fly"
+    ],
+    "ticks": [
+      4,
+      4,
+      4
+    ],
+    "ly": "\\tuplet 3/2 { c'8[ c'8 c'8] }",
+    "level": 1,
+    "label": "Three quavers in the time of two"
+  },
+  {
+    "id": "caterpillar",
+    "word": "Caterpillar",
+    "syllables": [
+      "Cat",
+      "er",
+      "pil",
+      "lar"
+    ],
+    "ticks": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "ly": "c'16[ c'16 c'16 c'16]",
+    "level": 1,
+    "label": "Four semiquavers"
+  },
+  {
+    "id": "rainbow",
+    "word": "Rainbow",
+    "syllables": [
+      "Rain",
+      "bow"
+    ],
+    "ticks": [
+      9,
+      3
+    ],
+    "ly": "c'8.[ c'16]",
+    "level": 2,
+    "label": "Dotted quaver then semiquaver"
+  },
+  {
+    "id": "today",
+    "word": "Today",
+    "syllables": [
+      "To",
+      "day"
+    ],
+    "ticks": [
+      3,
+      9
+    ],
+    "ly": "c'16[ c'8.]",
+    "level": 2,
+    "label": "Semiquaver then dotted quaver"
+  },
+  {
+    "id": "pineapple",
+    "word": "Pineapple",
+    "syllables": [
+      "Pine",
+      "ap",
+      "ple"
+    ],
+    "ticks": [
+      6,
+      3,
+      3
+    ],
+    "ly": "c'8[ c'16 c'16]",
+    "level": 2,
+    "label": "Quaver followed by two semiquavers"
+  },
+  {
+    "id": "carousel",
+    "word": "Carousel",
+    "syllables": [
+      "Car",
+      "ou",
+      "sel"
+    ],
+    "ticks": [
+      3,
+      3,
+      6
+    ],
+    "ly": "c'16[ c'16 c'8]",
+    "level": 2,
+    "label": "Two semiquavers then a quaver"
+  },
+  {
+    "id": "banana",
+    "word": "Banana",
+    "syllables": [
+      "Ba",
+      "na",
+      "na"
+    ],
+    "ticks": [
+      3,
+      6,
+      3
+    ],
+    "ly": "c'16[ c'8 c'16]",
+    "level": 2,
+    "label": "Semiquaver, quaver, semiquaver"
+  },
+  {
+    "id": "two-elephants",
+    "word": "Elephant elephant",
+    "syllables": [
+      "El",
+      "e",
+      "phant",
+      "El",
+      "e",
+      "phant"
+    ],
+    "ticks": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "ly": "\\tuplet 6/4 { c'16[ c'16 c'16 c'16 c'16 c'16] }",
+    "level": 3,
+    "label": "Six semiquavers in the time of four"
+  },
+  {
+    "id": "rest",
+    "word": "Quiet",
+    "syllables": [],
+    "ticks": [
+      12
+    ],
+    "ly": "r4",
+    "level": 0,
+    "label": "One crotchet rest",
+    "silent": true
+  }
+]
