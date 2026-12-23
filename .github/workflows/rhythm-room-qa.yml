@@ -1,0 +1,45 @@
+name: Build and check Rhythm Room
+on:
+  push:
+    branches: [release/rhythm-room-20261223]
+    paths: [.github/workflows/rhythm-room-qa.yml]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install engraver and browser
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lilypond poppler-utils
+          pip install 'qrcode[pil]' mido
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Build existing Music House without changing it
+        run: bash build.sh
+      - name: Create notation and workbook
+        run: python rhythm-room/build.py
+      - name: Verify rhythm activities and export workbook
+        run: |
+          python -m http.server 8765 --directory dist >/tmp/rhythm-server.log 2>&1 &
+          node rhythm-room/test.mjs
+          pdfinfo dist/rhythm/rhythm-workbook.pdf
+          test "$(pdfinfo dist/rhythm/rhythm-workbook.pdf | awk '/^Pages:/ {print $2}')" = 8
+          pdftoppm -r 90 -jpeg dist/rhythm/rhythm-workbook.pdf rhythm-build/print >/dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rhythm-room-review
+          path: |
+            dist/rhythm/
+            rhythm-build/*.png
+            rhythm-build/print-*.jpg
+          retention-days: 7
