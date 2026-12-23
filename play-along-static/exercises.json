@@ -187,6 +187,79 @@
       ],
       "label": "six semiquavers in compound time",
       "silent": false
+    },
+    "off": {
+      "ly": "r8 c'8",
+      "ticks": [
+        6,
+        6
+      ],
+      "label": "quaver rest then quaver",
+      "silent": false,
+      "silences": [
+        true,
+        false
+      ]
+    },
+    "on": {
+      "ly": "c'8 r8",
+      "ticks": [
+        6,
+        6
+      ],
+      "label": "quaver then quaver rest",
+      "silent": false,
+      "silences": [
+        false,
+        true
+      ]
+    },
+    "tie": {
+      "ly": "c'8~ c'8",
+      "ticks": [
+        12
+      ],
+      "writtenTicks": [
+        6,
+        6
+      ],
+      "label": "two tied quavers, one attack",
+      "silent": false
+    },
+    "sync": {
+      "ly": "c'8 c'4 c'8",
+      "ticks": [
+        6,
+        12,
+        6
+      ],
+      "label": "quaver, syncopated crotchet, quaver",
+      "silent": false
+    },
+    "u": {
+      "ly": "c'8",
+      "ticks": [
+        6
+      ],
+      "label": "quaver",
+      "silent": false
+    },
+    "ur": {
+      "ly": "r8",
+      "ticks": [
+        6
+      ],
+      "label": "quaver rest",
+      "silent": true
+    },
+    "us": {
+      "ly": "c'16[ c'16]",
+      "ticks": [
+        3,
+        3
+      ],
+      "label": "two semiquavers",
+      "silent": false
     }
   },
   "exercises": [
@@ -453,33 +526,37 @@
       ]
     },
     {
-      "id": "three-even",
-      "title": "Three in one",
+      "id": "ties-and-holds",
+      "title": "One sound, two notes",
       "level": "Growing confidence",
-      "meter": "3/4",
-      "bpm": 60,
+      "meter": "4/4",
+      "bpm": 64,
       "beatTicks": 12,
-      "beatCount": 3,
-      "description": "A triplet fits three equal sounds inside one beat.",
+      "beatCount": 4,
+      "description": "A tie joins the two notes into one sound. Tap only the first note.",
       "bars": [
         [
           "q",
-          "t",
+          "tie",
+          "q",
           "e"
         ],
         [
-          "t",
-          "q",
-          "t"
-        ],
-        [
-          "r",
+          "tie",
           "e",
-          "t"
+          "tie",
+          "r"
         ],
         [
-          "t",
-          "t",
+          "e",
+          "q",
+          "tie",
+          "q"
+        ],
+        [
+          "tie",
+          "tie",
+          "e",
           "q"
         ]
       ]
@@ -552,6 +629,105 @@
           "ess",
           "sse",
           "s",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "offbeat-taps",
+      "title": "Off the beat",
+      "level": "Challenge",
+      "meter": "4/4",
+      "bpm": 62,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Keep the main beat steady and pay attention to the silent half-beat before some taps.",
+      "bars": [
+        [
+          "q",
+          "off",
+          "q",
+          "on"
+        ],
+        [
+          "off",
+          "q",
+          "on",
+          "e"
+        ],
+        [
+          "q",
+          "sync",
+          "q"
+        ],
+        [
+          "on",
+          "off",
+          "e",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "small-steps",
+      "title": "Three small steps",
+      "level": "Challenge",
+      "meter": "3/8",
+      "bpm": 84,
+      "beatTicks": 6,
+      "beatCount": 3,
+      "description": "Count three quaver pulses. Two semiquavers fit inside one pulse.",
+      "bars": [
+        [
+          "u",
+          "us",
+          "u"
+        ],
+        [
+          "ur",
+          "u",
+          "us"
+        ],
+        [
+          "us",
+          "u",
+          "ur"
+        ],
+        [
+          "u",
+          "us",
+          "us"
+        ]
+      ]
+    },
+    {
+      "id": "three-even",
+      "title": "Three in one",
+      "level": "Challenge",
+      "meter": "3/4",
+      "bpm": 60,
+      "beatTicks": 12,
+      "beatCount": 3,
+      "description": "A triplet fits three equal sounds inside one beat.",
+      "bars": [
+        [
+          "q",
+          "t",
+          "e"
+        ],
+        [
+          "t",
+          "q",
+          "t"
+        ],
+        [
+          "r",
+          "e",
+          "t"
+        ],
+        [
+          "t",
+          "t",
           "q"
         ]
       ]
@@ -705,6 +881,734 @@
         [
           "six",
           "dr"
+        ]
+      ]
+    },
+    {
+      "id": "left-anchor",
+      "title": "Left hand steady \u00b7 first pattern",
+      "level": "Two hands \u00b7 Left steady",
+      "meter": "4/4",
+      "bpm": 60,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Left hand taps once each beat. Right hand plays the written rhythm.",
+      "bars": [
+        [
+          "q",
+          "q",
+          "e",
+          "q"
+        ],
+        [
+          "e",
+          "q",
+          "q",
+          "e"
+        ],
+        [
+          "q",
+          "e",
+          "q",
+          "e"
+        ],
+        [
+          "e",
+          "q",
+          "e",
+          "q"
+        ]
+      ],
+      "leftBars": [
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "left-rests",
+      "title": "Left hand steady \u00b7 rests",
+      "level": "Two hands \u00b7 Left steady",
+      "meter": "4/4",
+      "bpm": 60,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Keep the left hand moving even when the right is silent.",
+      "bars": [
+        [
+          "q",
+          "r",
+          "q",
+          "e"
+        ],
+        [
+          "e",
+          "q",
+          "r",
+          "q"
+        ],
+        [
+          "r",
+          "e",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "e",
+          "q",
+          "r"
+        ]
+      ],
+      "leftBars": [
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "left-fast",
+      "title": "Left hand steady \u00b7 quick notes",
+      "level": "Two hands \u00b7 Left steady",
+      "meter": "4/4",
+      "bpm": 58,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Keep the left hand steady while the right changes between one, two and four sounds.",
+      "bars": [
+        [
+          "s",
+          "q",
+          "e",
+          "q"
+        ],
+        [
+          "e",
+          "s",
+          "r",
+          "q"
+        ],
+        [
+          "q",
+          "s",
+          "e",
+          "e"
+        ],
+        [
+          "s",
+          "e",
+          "q",
+          "r"
+        ]
+      ],
+      "leftBars": [
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "right-anchor",
+      "title": "Right hand steady \u00b7 first pattern",
+      "level": "Two hands \u00b7 Right steady",
+      "meter": "4/4",
+      "bpm": 60,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Swap hands. Right hand keeps the pulse while the left plays the rhythm.",
+      "bars": [
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ]
+      ],
+      "leftBars": [
+        [
+          "q",
+          "q",
+          "e",
+          "q"
+        ],
+        [
+          "e",
+          "q",
+          "q",
+          "e"
+        ],
+        [
+          "q",
+          "e",
+          "q",
+          "e"
+        ],
+        [
+          "e",
+          "q",
+          "e",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "right-rests",
+      "title": "Right hand steady \u00b7 rests",
+      "level": "Two hands \u00b7 Right steady",
+      "meter": "4/4",
+      "bpm": 60,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Keep the right hand moving when the left is quiet.",
+      "bars": [
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ]
+      ],
+      "leftBars": [
+        [
+          "q",
+          "r",
+          "q",
+          "e"
+        ],
+        [
+          "e",
+          "q",
+          "r",
+          "q"
+        ],
+        [
+          "r",
+          "e",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "e",
+          "q",
+          "r"
+        ]
+      ]
+    },
+    {
+      "id": "right-fast",
+      "title": "Right hand steady \u00b7 quick notes",
+      "level": "Two hands \u00b7 Right steady",
+      "meter": "4/4",
+      "bpm": 58,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Swap the quick notes to the left hand without speeding up.",
+      "bars": [
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ],
+        [
+          "q",
+          "q",
+          "q",
+          "q"
+        ]
+      ],
+      "leftBars": [
+        [
+          "s",
+          "q",
+          "e",
+          "q"
+        ],
+        [
+          "e",
+          "s",
+          "r",
+          "q"
+        ],
+        [
+          "q",
+          "s",
+          "e",
+          "e"
+        ],
+        [
+          "s",
+          "e",
+          "q",
+          "r"
+        ]
+      ]
+    },
+    {
+      "id": "taking-turns",
+      "title": "Taking turns",
+      "level": "Two hands \u00b7 Independent",
+      "meter": "4/4",
+      "bpm": 60,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Notice where the two hands take turns and where they play together.",
+      "bars": [
+        [
+          "q",
+          "r",
+          "e",
+          "r"
+        ],
+        [
+          "e",
+          "r",
+          "q",
+          "r"
+        ],
+        [
+          "q",
+          "q",
+          "r",
+          "e"
+        ],
+        [
+          "r",
+          "e",
+          "q",
+          "r"
+        ]
+      ],
+      "leftBars": [
+        [
+          "r",
+          "q",
+          "r",
+          "q"
+        ],
+        [
+          "r",
+          "e",
+          "r",
+          "q"
+        ],
+        [
+          "e",
+          "r",
+          "q",
+          "r"
+        ],
+        [
+          "q",
+          "r",
+          "r",
+          "e"
+        ]
+      ]
+    },
+    {
+      "id": "two-pairs",
+      "title": "Two different patterns",
+      "level": "Two hands \u00b7 Independent",
+      "meter": "4/4",
+      "bpm": 60,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "Keep both patterns going even when one hand plays faster than the other.",
+      "bars": [
+        [
+          "e",
+          "q",
+          "e",
+          "q"
+        ],
+        [
+          "q",
+          "e",
+          "e",
+          "q"
+        ],
+        [
+          "e",
+          "e",
+          "q",
+          "e"
+        ],
+        [
+          "q",
+          "e",
+          "q",
+          "e"
+        ]
+      ],
+      "leftBars": [
+        [
+          "q",
+          "e",
+          "q",
+          "e"
+        ],
+        [
+          "e",
+          "q",
+          "q",
+          "e"
+        ],
+        [
+          "q",
+          "e",
+          "e",
+          "q"
+        ],
+        [
+          "e",
+          "q",
+          "e",
+          "q"
+        ]
+      ]
+    },
+    {
+      "id": "offbeat-hands",
+      "title": "On and off the beat",
+      "level": "Two hands \u00b7 Independent",
+      "meter": "4/4",
+      "bpm": 58,
+      "beatTicks": 12,
+      "beatCount": 4,
+      "description": "The hands play in different places inside the beat. Keep counting together.",
+      "bars": [
+        [
+          "off",
+          "q",
+          "e",
+          "on"
+        ],
+        [
+          "q",
+          "off",
+          "on",
+          "e"
+        ],
+        [
+          "e",
+          "q",
+          "off",
+          "q"
+        ],
+        [
+          "on",
+          "e",
+          "off",
+          "q"
+        ]
+      ],
+      "leftBars": [
+        [
+          "q",
+          "on",
+          "q",
+          "off"
+        ],
+        [
+          "off",
+          "e",
+          "q",
+          "on"
+        ],
+        [
+          "on",
+          "off",
+          "e",
+          "q"
+        ],
+        [
+          "e",
+          "q",
+          "on",
+          "e"
+        ]
+      ]
+    },
+    {
+      "id": "triple-hands",
+      "title": "Two rhythms in three",
+      "level": "Two hands \u00b7 Independent",
+      "meter": "3/4",
+      "bpm": 58,
+      "beatTicks": 12,
+      "beatCount": 3,
+      "description": "Count three beats while the hands play different subdivisions.",
+      "bars": [
+        [
+          "q",
+          "e",
+          "s"
+        ],
+        [
+          "t",
+          "q",
+          "e"
+        ],
+        [
+          "e",
+          "t",
+          "r"
+        ],
+        [
+          "s",
+          "e",
+          "q"
+        ]
+      ],
+      "leftBars": [
+        [
+          "e",
+          "q",
+          "e"
+        ],
+        [
+          "q",
+          "e",
+          "t"
+        ],
+        [
+          "q",
+          "e",
+          "t"
+        ],
+        [
+          "e",
+          "s",
+          "e"
+        ]
+      ]
+    },
+    {
+      "id": "rocking-hands",
+      "title": "Two hands in six-eight",
+      "level": "Two hands \u00b7 Independent",
+      "meter": "6/8",
+      "bpm": 54,
+      "beatTicks": 18,
+      "beatCount": 2,
+      "description": "Feel two big beats, keeping each hand\u2019s rhythm separate.",
+      "bars": [
+        [
+          "eee",
+          "qe"
+        ],
+        [
+          "dq",
+          "eq"
+        ],
+        [
+          "six",
+          "eee"
+        ],
+        [
+          "eq",
+          "dq"
+        ]
+      ],
+      "leftBars": [
+        [
+          "dq",
+          "eee"
+        ],
+        [
+          "eee",
+          "dq"
+        ],
+        [
+          "eq",
+          "qe"
+        ],
+        [
+          "eee",
+          "six"
+        ]
+      ]
+    },
+    {
+      "id": "five-hands",
+      "title": "Five-beat independence",
+      "level": "Two hands \u00b7 Independent",
+      "meter": "5/4",
+      "bpm": 58,
+      "beatTicks": 12,
+      "beatCount": 5,
+      "description": "Try the longer five-beat cycle. Start each bar together, then follow each hand.",
+      "bars": [
+        [
+          "q",
+          "e",
+          "off",
+          "s",
+          "q"
+        ],
+        [
+          "e",
+          "q",
+          "e",
+          "r",
+          "s"
+        ],
+        [
+          "s",
+          "e",
+          "q",
+          "off",
+          "e"
+        ],
+        [
+          "q",
+          "off",
+          "t",
+          "e",
+          "q"
+        ]
+      ],
+      "leftBars": [
+        [
+          "e",
+          "q",
+          "q",
+          "e",
+          "off"
+        ],
+        [
+          "q",
+          "s",
+          "r",
+          "e",
+          "q"
+        ],
+        [
+          "q",
+          "off",
+          "e",
+          "q",
+          "s"
+        ],
+        [
+          "e",
+          "q",
+          "e",
+          "on",
+          "e"
         ]
       ]
     }

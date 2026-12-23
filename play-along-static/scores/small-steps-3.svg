@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="190.00mm" height="9.44mm" viewBox="0.0000 -0.0000 90.1004 4.4787">
+<style type="text/css">
+<![CDATA[
+tspan { white-space: pre; }
+]]>
+</style>
+<g transform="translate(0.0000, 3.4355)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0890" stroke="currentColor" x1="0.0445" y1="0" x2="90.0559" y2="0"/>
+</g>
+<g transform="translate(89.9312, 3.4355)">
+<rect x="0.0000" y="-1.0000" width="0.1692" height="2.0000" ry="0.0000" fill="currentColor"/>
+</g>
+<g transform="translate(3.1900, 0.2400)">
+<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0667" fill="currentColor" stroke="currentColor" points="15.2239 -0.2067 15.2239 0.2067 0.0333 0.2067 0.0333 -0.2067"/>
+</g>
+<g transform="translate(3.1900, 1.0445)">
+<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0667" fill="currentColor" stroke="currentColor" points="15.2239 -0.2067 15.2239 0.2067 0.0333 0.2067 0.0333 -0.2067"/>
+</g>
+<g class="pa-beat-1">
+<g transform="translate(32.2829, 3.4355)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(33.5308, 3.4355)">
+<rect x="-0.0579" y="-3.3750" width="0.1158" height="3.1783" ry="0.0333" fill="currentColor"/>
+</g>
+<g transform="translate(33.5887, 0.0938)">
+<path transform="scale(0.0040, -0.0040)" d="M0 0v-250h-14v250h14zM0 0c0 -198 207 -336 207 -534c0 -71 -16 -142 -42 -208c-4 -7 -10 -11 -17 -11c-12 0 -24 10 -21 25c26 62 41 127 41 194c0 104 -96 209 -168 284v250z" fill="currentColor"/>
+</g>
+<g class="pa-beat-2">
+<g transform="translate(61.2599, 3.4355)">
+<path transform="scale(0.0040, -0.0040)" d="M69 205c78 0 47 -100 92 -100c17 0 58 54 65 70c5 11 20 11 24 0l-126 -425c-7 -6 -16 -9 -24 -9s-17 3 -24 9l116 327c-35 -12 -70 -23 -107 -23c-47 0 -87 35 -87 80c0 39 31 71 71 71z" fill="currentColor"/>
+</g>
+</g>
+<g class="pa-beat-0">
+<g transform="translate(2.0000, 3.4355)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(3.2479, 3.4355)">
+<rect x="-0.0579" y="-3.1955" width="0.1158" height="2.9987" ry="0.0333" fill="currentColor"/>
+</g>
+<g transform="translate(18.3894, 3.4355)">
+<rect x="-0.0579" y="-3.1955" width="0.1158" height="2.9987" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-0">
+<g transform="translate(17.1414, 3.4355)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+</svg>
