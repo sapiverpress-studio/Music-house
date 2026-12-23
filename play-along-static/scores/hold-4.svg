@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="190.00mm" height="4.22mm" viewBox="0.0000 -0.0000 90.1004 2.0000">
+<style type="text/css">
+<![CDATA[
+tspan { white-space: pre; }
+]]>
+</style>
+<g transform="translate(0.0000, 1.0000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0890" stroke="currentColor" x1="0.0445" y1="0" x2="90.0559" y2="0"/>
+</g>
+<g transform="translate(89.5661, 1.0000)">
+<rect x="0.0000" y="-1.0000" width="0.5343" height="2.0000" ry="0.0000" fill="currentColor"/>
+</g>
+<g transform="translate(89.1298, 1.0000)">
+<rect x="0.0000" y="-1.0000" width="0.1692" height="2.0000" ry="0.0000" fill="currentColor"/>
+</g>
+<g class="pa-beat-0">
+<g transform="translate(2.0000, 1.0000)">
+<path transform="scale(0.0040, -0.0040)" d="M215 114c-41 0 -71 -27 -71 -88c0 -104 91 -140 139 -140c41 0 70 27 70 88c0 104 -90 140 -138 140zM249 135c145 0 248 -64 248 -135s-103 -135 -248 -135s-249 64 -249 135s104 135 249 135z" fill="currentColor"/>
+</g>
+</g>
+</svg>

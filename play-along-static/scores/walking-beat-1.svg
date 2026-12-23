@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="190.00mm" height="11.28mm" viewBox="0.0000 -0.0000 90.1004 5.3492">
+<style type="text/css">
+<![CDATA[
+tspan { white-space: pre; }
+]]>
+</style>
+<g transform="translate(0.0000, 3.3333)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0890" stroke="currentColor" x1="0.0445" y1="0" x2="90.0559" y2="0"/>
+</g>
+<g transform="translate(89.9312, 3.3333)">
+<rect x="0.0000" y="-1.0000" width="0.1692" height="2.0000" ry="0.0000" fill="currentColor"/>
+</g>
+<g transform="translate(27.1401, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-2">
+<g transform="translate(47.2194, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(48.4673, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-3">
+<g transform="translate(68.5466, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(69.7945, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-0">
+<g transform="translate(4.5649, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(1.0000, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M-2 146c0 13 148 151 148 339c0 10 7 18 15 15c22 -7 44 -13 67 -13s45 6 67 13c12 4 21 -8 15 -15l-283 -333h173v147c0 32 34 24 65 67c11 15 18 32 25 49c4 9 20 7 20 -7v-256h68c9 0 13 -7 13 -14s-4 -13 -13 -13h-68v-16c0 -45 26 -88 68 -88c7 0 10 -5 10 -10
+s-3 -11 -10 -11c-41 0 -82 13 -123 13s-82 -13 -123 -13c-7 0 -10 6 -10 11s3 10 10 10c42 0 68 43 68 88v16h-173c-21 0 -29 13 -29 21z" fill="currentColor"/>
+</g>
+<g transform="translate(1.0000, 5.3492)">
+<path transform="scale(0.0040, -0.0040)" d="M-2 146c0 13 148 151 148 339c0 10 7 18 15 15c22 -7 44 -13 67 -13s45 6 67 13c12 4 21 -8 15 -15l-283 -333h173v147c0 32 34 24 65 67c11 15 18 32 25 49c4 9 20 7 20 -7v-256h68c9 0 13 -7 13 -14s-4 -13 -13 -13h-68v-16c0 -45 26 -88 68 -88c7 0 10 -5 10 -10
+s-3 -11 -10 -11c-41 0 -82 13 -123 13s-82 -13 -123 -13c-7 0 -10 6 -10 11s3 10 10 10c42 0 68 43 68 88v16h-173c-21 0 -29 13 -29 21z" fill="currentColor"/>
+</g>
+<g transform="translate(5.8128, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-1">
+<g transform="translate(25.8921, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+</svg>

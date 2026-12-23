@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="190.00mm" height="9.14mm" viewBox="0.0000 -0.0000 90.1004 4.3333">
+<style type="text/css">
+<![CDATA[
+tspan { white-space: pre; }
+]]>
+</style>
+<g transform="translate(0.0000, 3.3333)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0890" stroke="currentColor" x1="0.0445" y1="0" x2="90.0559" y2="0"/>
+</g>
+<g transform="translate(89.9312, 3.3333)">
+<rect x="0.0000" y="-1.0000" width="0.1692" height="2.0000" ry="0.0000" fill="currentColor"/>
+</g>
+<g class="pa-beat-1">
+<g transform="translate(25.9188, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(27.1668, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-2">
+<g transform="translate(49.8377, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M367 0h-359c-4 0 -8 4 -8 8v140c0 4 4 8 8 8h359c4 0 8 -4 8 -8v-140c0 -4 -4 -8 -8 -8z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(3.2479, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-0">
+<g transform="translate(2.0000, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+</svg>

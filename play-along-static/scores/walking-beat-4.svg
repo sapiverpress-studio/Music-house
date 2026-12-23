@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="190.00mm" height="9.14mm" viewBox="0.0000 -0.0000 90.1004 4.3333">
+<style type="text/css">
+<![CDATA[
+tspan { white-space: pre; }
+]]>
+</style>
+<g transform="translate(0.0000, 3.3333)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0890" stroke="currentColor" x1="0.0445" y1="0" x2="90.0559" y2="0"/>
+</g>
+<g transform="translate(89.5661, 3.3333)">
+<rect x="0.0000" y="-1.0000" width="0.5343" height="2.0000" ry="0.0000" fill="currentColor"/>
+</g>
+<g transform="translate(89.1298, 3.3333)">
+<rect x="0.0000" y="-1.0000" width="0.1692" height="2.0000" ry="0.0000" fill="currentColor"/>
+</g>
+<g transform="translate(25.0160, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-2">
+<g transform="translate(45.5362, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(46.7841, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-3">
+<g transform="translate(67.3043, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(68.5522, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-0">
+<g transform="translate(2.0000, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(3.2479, 3.3333)">
+<rect x="-0.0579" y="-3.3333" width="0.1158" height="3.1366" ry="0.0333" fill="currentColor"/>
+</g>
+<g class="pa-beat-1">
+<g transform="translate(23.7681, 3.3333)">
+<path transform="scale(0.0040, -0.0040)" d="M222 135c64 0 104 -35 104 -86c0 -89 -114 -184 -221 -184c-64 0 -105 35 -105 86c0 89 115 184 222 184z" fill="currentColor"/>
+</g>
+</g>
+</svg>
