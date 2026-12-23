@@ -38,6 +38,7 @@ jobs:
           path: |
             dist/play-along/
             play-build/practice-*.png
+            play-build/two-hands-*.png
           retention-days: 7
       - name: Preserve generated scores and add relevant navigation to source
         run: |
@@ -70,5 +71,5 @@ jobs:
           git config user.name "Sapiver Press build"
           git config user.email "sapiverpress-studio@users.noreply.github.com"
           git add play-along-static build.sh index.html rhythm-static/index.html rhythm-room/index.html
-          git commit -m "Preserve checked Play-Along resources and navigation"
+          git commit -m "Preserve 31 checked Play-Along studies including two-hand progression"
           git push origin HEAD:release/play-along-20261223
