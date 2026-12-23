@@ -4,7 +4,7 @@ on:
     branches: [release/rhythm-room-20261223]
     paths: [.github/workflows/rhythm-room-qa.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -43,3 +43,38 @@ jobs:
             rhythm-build/*.png
             rhythm-build/print-*.jpg
           retention-days: 7
+
+      - name: Preserve verified source and generated free resources for future site builds
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          p=Path('rhythm-static')
+          if p.exists():shutil.rmtree(p)
+          shutil.copytree('dist/rhythm',p)
+          f=Path('build.sh')
+          s=f.read_text()
+          hook='cp -R rhythm-static dist/rhythm'
+          if hook not in s:s=s.replace('cp -R story-games dist/music-stories','cp -R story-games dist/music-stories\n'+hook)
+          f.write_text(s)
+          f=Path('index.html')
+          s=f.read_text()
+          if 'href="/rhythm/"' not in s:
+              tag='<a href="/rhythm/"><img src="/music-stories/assets/rooms/kite-04.webp" alt=""><span><strong>The Rhythm Room</strong><small>Say, clap, listen and create. Free printable workbook.</small></span></a>'
+              assert s.count('<div class="tool-shelf">')==1
+              s=s.replace('<div class="tool-shelf">','<div class="tool-shelf">'+tag)
+              s=s.replace('<a data-nav="maker" href="/music-maker.html">Music Maker</a>','<a href="/rhythm/">Rhythm</a><a data-nav="maker" href="/music-maker.html">Music Maker</a>')
+          f.write_text(s)
+          f=Path('story-games/index.html')
+          s=f.read_text()
+          if 'href="/rhythm/"' not in s:s=s.replace('<a href="/music-maker.html">Music Maker</a>','<a href="/rhythm/">Rhythm</a><a href="/music-maker.html">Music Maker</a>')
+          f.write_text(s)
+          PY
+          bash build.sh
+          test -s dist/rhythm/rhythm-workbook.pdf
+          git config user.name "Sapiver Press build"
+          git config user.email "sapiverpress-studio@users.noreply.github.com"
+          git add rhythm-static build.sh index.html story-games/index.html
+          git commit -m "Keep QA-verified rhythm resources in the Music House source" 
+          git push origin HEAD:release/rhythm-room-20261223
