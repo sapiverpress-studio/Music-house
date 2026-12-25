@@ -25,6 +25,53 @@
     strings:{label:'Strings',attack:.16,decay:0,partials:[[1,.63],[2,.36],[3,.25],[4,.13],[5,.1],[6,.07],[7,.045]]}
   };
   const activeVoices = new Map();
+  const percussion = {handdrum:'Hand drum',sticks:'Rhythm sticks (claves)',shaker:'Shaker',triangle:'Triangle'};
+  const bankBuffers = new Map(), bankLoading = new Map();
+  let bankIndex=null;
+  function indexBank(){
+    if(!bankIndex)bankIndex=fetch(new URL('../sound-bank/bank.json',document.baseURI),{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Sample bank unavailable');return r.json()}).catch(e=>{bankIndex=null;throw e});
+    return bankIndex;
+  }
+  function voiceLabel(id){return percussion[id]||voices[id]?.label||'Grand piano'}
+  async function loadBank(a,id){
+    if(id==='grand')return loadPiano(a);
+    if(bankLoading.has(id))return bankLoading.get(id);
+    if(bankBuffers.has(id))return bankBuffers.get(id);
+    if(instrument===id)audioStatus('Loading '+voiceLabel(id)+' recordings… please wait.');
+    const promise=(async()=>{
+      const index=await indexBank(), config=index[id];if(!config?.length)throw Error('No recordings for voice');
+      const rows=await Promise.all(config.map(async row=>{
+        const response=await fetch(new URL('../sound-bank/'+row.file,document.baseURI),{cache:'force-cache'});
+        if(!response.ok)throw Error('Missing sample '+row.file);
+        const buffer=await a.decodeAudioData(await response.arrayBuffer());
+        return {...row,buffer};
+      }));
+      bankBuffers.set(id,rows);
+      if(instrument===id)audioStatus(voiceLabel(id)+' ready — '+(percussion[id]?'unpitched percussion. Each key plays the same sound.':'recorded sound, tuned to the keyboard.'));
+      return rows;
+    })().catch(()=>{
+      if(instrument===id){
+        audioStatus(percussion[id]?'This recording could not load. Please retry.':'Recording unavailable; basic synthesised sound until retry.');
+        const retry=document.createElement('button');retry.type='button';retry.textContent='Retry sound';retry.addEventListener('click',()=>loadBank(a,id),{once:true});loadingStatus?.append(' ',retry);
+      }
+      return null;
+    }).finally(()=>bankLoading.delete(id));
+    bankLoading.set(id,promise);return promise;
+  }
+  function sampledBankVoice(a,note,when,vol){
+    const rows=bankBuffers.get(instrument);if(!rows?.length)return null;
+    const unpitched=!!percussion[instrument],freq=frequencyFor(note);
+    const row=unpitched?rows[0]:rows.reduce((best,r)=>Math.abs(Math.log2(freq/r.hz))<Math.abs(Math.log2(freq/best.hz))?r:best,rows[0]);
+    const source=a.createBufferSource(),gain=a.createGain();
+    source.buffer=row.buffer;source.playbackRate.value=unpitched?1:freq/row.hz;
+    const sustaining=instrument==='organ'||instrument==='strings';
+    if(sustaining&&row.loop_start&&row.loop_end>row.loop_start){source.loop=true;source.loopStart=row.loop_start;source.loopEnd=row.loop_end;}
+    const loudnessComp=Math.min(1.6,Math.max(.65,.09/Math.max(row.rms,.001)));
+    gain.gain.setValueAtTime(Math.max(.0001,vol*2.8*loudnessComp),when);
+    source.connect(gain);gain.connect(masterGain);
+    source.onended=()=>{source.disconnect();gain.disconnect()};source.start(when);
+    return {nodes:[{osc:source,gain}],sampled:!sustaining&&!unpitched,ring:false,oneShot:unpitched,minimumEnd:sustaining?when+.20:0};
+  }
   let volumeLevel = Math.max(.55,Math.min(1.8,Number(localStorage.getItem('music-house-volume'))||1.35));
 
   function labelFor(note){return String(note).replace(/\d+$/,'').replace('#','♯');}
@@ -85,59 +132,4 @@
   }
   function getSample(note){
     const f=frequencyFor(note);
-    const available=[...samples.entries()].map(([root,buffer])=>({
-      nominalRate:f/frequencyFor(root),rate:f/measuredRoot[root],level:rootGain[root],buffer
-    })).filter(x=>Number.isFinite(x.rate)).sort((a,b)=>Math.abs(Math.log2(a.nominalRate))-Math.abs(Math.log2(b.nominalRate)));
-    const nearest=available[0];
-    // Avoid drastically pitching up or down a distant sample if some assets failed.
-    return nearest&&Math.abs(Math.log2(nearest.nominalRate))*12<=1.01?nearest:null;
-  }
-  function ctx(resume=true){
-    if(!audioCtx){
-      const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;
-      audioCtx=new Audio();masterGain=audioCtx.createGain();limiter=audioCtx.createDynamicsCompressor();
-      limiter.threshold.value=-12;limiter.knee.value=18;limiter.ratio.value=6;limiter.attack.value=.004;limiter.release.value=.22;
-      masterGain.gain.value=volumeLevel;masterGain.connect(limiter);limiter.connect(audioCtx.destination);
-    }
-    if(resume&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
-    return audioCtx;
-  }
-  function makeVoice(note,when,vol){
-    const a=ctx(),freq=frequencyFor(note);if(!a||!freq)return null;
-    const preset=voices[instrument];
-    if(preset){
-      const nodes=[];
-      for(const [multiple,level] of preset.partials){
-        if(freq*multiple>15000)continue;
-        const osc=a.createOscillator(),gain=a.createGain(),peak=Math.max(.0001,vol*level*.68);
-        osc.type='sine';osc.frequency.value=freq*multiple;
-        gain.gain.setValueAtTime(.0001,when);
-        gain.gain.exponentialRampToValueAtTime(peak,when+preset.attack);
-        if(preset.decay)gain.gain.exponentialRampToValueAtTime(.0001,when+preset.attack+preset.decay*(multiple===1?4:1.5));
-        osc.connect(gain);gain.connect(masterGain);osc.start(when);
-        osc.onended=()=>{osc.disconnect();gain.disconnect();};
-        nodes.push({osc,gain});
-      }
-      // Sustaining instruments last only while held; percussive presets have natural tails.
-      const ring=!!preset.decay;
-      if(ring)nodes.forEach(({osc})=>osc.stop(when+preset.attack+preset.decay*4+.1));
-      return {nodes,sampled:false,ring};
-    }
-    const nearest=getSample(note);
-    if(nearest){
-      const source=a.createBufferSource(),gain=a.createGain();
-      source.buffer=nearest.buffer;
-      source.playbackRate.value=nearest.rate;
-      // Keep the recorded hammer attack and natural decay; note-off fades the dampers.
-      gain.gain.setValueAtTime(Math.max(.0001,vol*5.4*nearest.level),when);
-      source.connect(gain);gain.connect(masterGain);
-      source.onended=()=>{source.disconnect();gain.disconnect();};
-      source.start(when);
-      return {nodes:[{osc:source,gain}],sampled:true};
-    }
-    // Honest, temporary fallback: playable keys even during network outage.
-    const parts=[[1,1],[2,.32],[3,.12]],nodes=[];
-    for(const [multiple,level] of parts){
-      const osc=a.createOscillator(),gain=a.createGain();osc.type='sine';osc.frequency.value=freq*multiple;
-      gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(Math.max(.0001,vol*level),when+.018);
-      osc.connect(gain);gain.connect(masterGain);osc.start(when);nodes.
+    const available=[...samples.entries()].map

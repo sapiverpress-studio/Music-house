@@ -1,4 +1,67 @@
-push({osc,gain});
+(([root,buffer])=>({
+      nominalRate:f/frequencyFor(root),rate:f/measuredRoot[root],level:rootGain[root],buffer
+    })).filter(x=>Number.isFinite(x.rate)).sort((a,b)=>Math.abs(Math.log2(a.nominalRate))-Math.abs(Math.log2(b.nominalRate)));
+    const nearest=available[0];
+    // Avoid drastically pitching up or down a distant sample if some assets failed.
+    return nearest&&Math.abs(Math.log2(nearest.nominalRate))*12<=1.01?nearest:null;
+  }
+  function ctx(resume=true){
+    if(!audioCtx){
+      const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;
+      audioCtx=new Audio();masterGain=audioCtx.createGain();limiter=audioCtx.createDynamicsCompressor();
+      limiter.threshold.value=-12;limiter.knee.value=18;limiter.ratio.value=6;limiter.attack.value=.004;limiter.release.value=.22;
+      masterGain.gain.value=volumeLevel;masterGain.connect(limiter);limiter.connect(audioCtx.destination);
+    }
+    if(resume&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+    return audioCtx;
+  }
+  function makeVoice(note,when,vol){
+    const a=ctx(),freq=frequencyFor(note);if(!a||!freq)return null;
+    // Pitched voices use verified, tuned sample banks; unpitched percussion never
+    // pretends the keys have different pitches. Fall back transparently on load failure.
+    if(instrument!=='grand'){
+      const recorded=sampledBankVoice(a,note,when,vol);
+      if(recorded)return recorded;
+      if(percussion[instrument]){loadBank(a,instrument);return null;}
+      if(!bankLoading.has(instrument))loadBank(a,instrument);
+    }
+    const preset=voices[instrument];
+    if(preset){
+      const nodes=[];
+      for(const [multiple,level] of preset.partials){
+        if(freq*multiple>15000)continue;
+        const osc=a.createOscillator(),gain=a.createGain(),peak=Math.max(.0001,vol*level*.68);
+        osc.type='sine';osc.frequency.value=freq*multiple;
+        gain.gain.setValueAtTime(.0001,when);
+        gain.gain.exponentialRampToValueAtTime(peak,when+preset.attack);
+        if(preset.decay)gain.gain.exponentialRampToValueAtTime(.0001,when+preset.attack+preset.decay*(multiple===1?4:1.5));
+        osc.connect(gain);gain.connect(masterGain);osc.start(when);
+        osc.onended=()=>{osc.disconnect();gain.disconnect();};
+        nodes.push({osc,gain});
+      }
+      // Sustaining instruments last only while held; percussive presets have natural tails.
+      const ring=!!preset.decay;
+      if(ring)nodes.forEach(({osc})=>osc.stop(when+preset.attack+preset.decay*4+.1));
+      return {nodes,sampled:false,ring};
+    }
+    const nearest=getSample(note);
+    if(nearest){
+      const source=a.createBufferSource(),gain=a.createGain();
+      source.buffer=nearest.buffer;
+      source.playbackRate.value=nearest.rate;
+      // Keep the recorded hammer attack and natural decay; note-off fades the dampers.
+      gain.gain.setValueAtTime(Math.max(.0001,vol*5.4*nearest.level),when);
+      source.connect(gain);gain.connect(masterGain);
+      source.onended=()=>{source.disconnect();gain.disconnect();};
+      source.start(when);
+      return {nodes:[{osc:source,gain}],sampled:true};
+    }
+    // Honest, temporary fallback: playable keys even during network outage.
+    const parts=[[1,1],[2,.32],[3,.12]],nodes=[];
+    for(const [multiple,level] of parts){
+      const osc=a.createOscillator(),gain=a.createGain();osc.type='sine';osc.frequency.value=freq*multiple;
+      gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(Math.max(.0001,vol*level),when+.018);
+      osc.connect(gain);gain.connect(masterGain);osc.start(when);nodes.push({osc,gain});
     }
     return {nodes,sampled:false};
   }
@@ -13,9 +76,9 @@ push({osc,gain});
     });
   }
   const audio={
-    start(note,id,vol=.28){const a=ctx();if(!a)return;if(activeVoices.has(id))releaseVoice(activeVoices.get(id));const voice=makeVoice(note,a.currentTime,vol);if(voice){activeVoices.set(id,voice);if(voice.sampled||voice.ring){const source=voice.nodes[0].osc,prior=source.onended;source.onended=()=>{prior?.();if(activeVoices.get(id)===voice){activeVoices.delete(id);sustained.delete(id);}};}}},
-    stop(id){const voice=activeVoices.get(id);if(!voice)return;activeVoices.delete(id);releaseVoice(voice);},
-    play(note,vol=.16,duration=.4,delay=0){const a=ctx();if(!a)return;const when=a.currentTime+delay,voice=makeVoice(note,when,vol);if(voice)releaseVoice(voice,when+Math.max(.05,duration-.11));},
+    start(note,id,vol=.28){const a=ctx();if(!a)return;if(activeVoices.has(id))releaseVoice(activeVoices.get(id));const voice=makeVoice(note,a.currentTime,vol);if(voice){activeVoices.set(id,voice);if(voice.sampled||voice.ring||voice.oneShot){const source=voice.nodes[0].osc,prior=source.onended;source.onended=()=>{prior?.();if(activeVoices.get(id)===voice){activeVoices.delete(id);sustained.delete(id);}};}}},
+    stop(id,force=false){const voice=activeVoices.get(id);if(!voice)return;if(voice.oneShot&&!force)return;if(!force&&voice.minimumEnd>audioCtx.currentTime){const source=voice.nodes[0].osc,prior=source.onended;source.onended=()=>{prior?.();if(activeVoices.get(id)===voice)activeVoices.delete(id);};releaseVoice(voice,voice.minimumEnd);return;}activeVoices.delete(id);releaseVoice(voice);},
+    play(note,vol=.16,duration=.4,delay=0){const a=ctx();if(!a)return;const when=a.currentTime+delay,voice=makeVoice(note,when,vol);if(voice&&!voice.oneShot)releaseVoice(voice,when+Math.max(.05,duration-.11));},
     setVolume(value){volumeLevel=Math.max(.55,Math.min(1.8,Number(value)||1.35));localStorage.setItem('music-house-volume',String(volumeLevel));if(masterGain&&audioCtx)masterGain.gain.setTargetAtTime(volumeLevel,audioCtx.currentTime,.03);}
   };
 
@@ -23,7 +86,7 @@ push({osc,gain});
   function clearActive(){document.querySelectorAll('.music-key').forEach(k=>k.classList.remove('target','selected'));}
   function cue(note,duration=.4,delay=0){audio.play(note,.16,duration,delay);}
   function stopAll(){
-    heldPointers.forEach(({id})=>audio.stop(id));heldPointers.clear();
+    [...activeVoices.keys()].forEach(id=>audio.stop(id,true));heldPointers.clear();
     activePointers.clear();
     sustained.forEach(id=>audio.stop(id));sustained.clear();
     document.querySelectorAll('.music-key').forEach(k=>k.classList.remove('pressed'));
@@ -64,73 +127,4 @@ push({osc,gain});
 
     const white=document.createElement('div');white.className='keyboard-whites';
     naturals.forEach(note=>{
-      const b=document.createElement('button');b.type='button';b.className='music-key white-key';b.dataset.note=note;
-      b.innerHTML=`<span>${labelFor(note)}</span>`;b.setAttribute('aria-label',`Play ${labelFor(note)}, octave ${note.slice(-1)}`);white.appendChild(b);
-    });
-    shell.appendChild(white);
-
-    blackKeys.forEach(([note,after])=>{
-      const afterIndex=naturals.indexOf(after);if(afterIndex<0||afterIndex>=naturals.length-1)return;
-      const b=document.createElement('button');b.type='button';b.className='music-key black-key';b.dataset.note=note;
-      b.innerHTML=`<span>${labelFor(note)}</span>`;b.setAttribute('aria-label',`Play ${labelFor(note)}, octave ${note.slice(-1)}`);
-      b.style.left=`${((afterIndex+1)/naturals.length)*100}%`;shell.appendChild(b);
-    });
-
-    shell.querySelectorAll('.music-key').forEach(b=>{
-      if(state.selected.includes(b.dataset.note))b.classList.add('selected');
-    });
-  }
-
-  function setupPointerPlaying(){
-    const shell=document.querySelector('#interactiveKeyboard');if(!shell)return;
-    shell.addEventListener('pointerdown',event=>{
-      const key=keyAtPoint(shell,event);if(!key)return;
-      event.preventDefault();activePointers.add(event.pointerId);shell.setPointerCapture?.(event.pointerId);
-      pressKey(event.pointerId,key);
-    });
-    shell.addEventListener('pointermove',event=>{
-      if(!activePointers.has(event.pointerId))return;
-      event.preventDefault();const key=keyAtPoint(shell,event);
-      if(key)pressKey(event.pointerId,key);else releaseHeld(event.pointerId);
-    });
-    const finish=(event,allowSustain)=>{activePointers.delete(event.pointerId);releaseHeld(event.pointerId,allowSustain);};
-    shell.addEventListener('pointerup',event=>finish(event,true));
-    shell.addEventListener('pointercancel',event=>finish(event,false));
-    shell.addEventListener('lostpointercapture',event=>finish(event,false));
-    shell.addEventListener('click',event=>{
-      const key=event.target.closest('.music-key');
-      if(key&&event.detail===0){cue(key.dataset.note,.55);handleKey(key.dataset.note,true);}
-    });
-  }
-
-  function setupFullscreen(){
-    const consoleEl=document.querySelector('.piano-console'),button=document.querySelector('#pianoFullscreen');
-    if(!consoleEl||!button)return;
-    const sync=active=>{
-      consoleEl.classList.toggle('immersive',active);
-      document.body.classList.toggle('keyboard-immersive',active);
-      button.setAttribute('aria-pressed',String(active));
-      button.textContent=active?'Exit full screen':'Full screen';
-    };
-    button.addEventListener('click',async()=>{
-      if(consoleEl.classList.contains('immersive')){
-        if(document.fullscreenElement===consoleEl){try{await document.exitFullscreen();}catch{}}
-        sync(false);return;
-      }
-      sync(true);
-      if(consoleEl.requestFullscreen){try{await consoleEl.requestFullscreen();}catch{/* Screen-filling layout remains available. */}}
-    });
-    document.addEventListener('fullscreenchange',()=>{
-      if(document.fullscreenElement===consoleEl)sync(true);
-      else if(consoleEl.classList.contains('immersive'))sync(false);
-    });
-    document.addEventListener('keydown',event=>{
-      if(event.key==='Escape'&&consoleEl.classList.contains('immersive')&&!document.fullscreenElement)sync(false);
-    });
-  }
-
-  function modeFree(){stopAll();state.mode='free';state.target=null;state.pair=null;state.selected=[];clearActive();setFeedback('Free play: press and hold any key to sustain its sound.');}
-  function modeFind(){stopAll();state.mode='find';state.selected=[];clearActive();newFind();}
-  function newFind(){state.target=lowerNaturals[Math.floor(Math.random()*7)];setFeedback(`Find ${labelFor(state.target)}. Press its key.`);}
-  function modeMovement(){stopAll();state.mode='movement';state.selected=[];clearActive();newMovement();}
-  function newMovement(){const choices=[['C4','D4','step'],['D4','E4','step'],['E4','F4','step'],['F4','G4','step'],['C4','E4','skip'],['D4','F4','s
+      const b=document.createElement('button');b.type='button';b.className='mu

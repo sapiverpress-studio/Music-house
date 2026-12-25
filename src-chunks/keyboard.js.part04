@@ -1,0 +1,30 @@
+r.value=String(Math.round(saved*100));const show=()=>{label.textContent=`${Math.round(Number(slider.value))}%`;};show();audio.setVolume(Number(slider.value)/100);slider.addEventListener('input',()=>{show();audio.setVolume(Number(slider.value)/100);});}
+    const sound=document.querySelector('#instrumentSelect');
+    sound?.addEventListener('change',()=>{
+      stopAll();
+      instrument=Object.hasOwn(voices,sound.value)||Object.hasOwn(percussion,sound.value)?sound.value:'grand';
+      if(percussion[instrument]&&state.mode!=='free')setMode('free');
+      const model=document.querySelector('#pianoModel');
+      if(model)model.textContent=instrument==='grand'?'Acoustic Grand Piano':voiceLabel(instrument);
+      if(instrument==='grand'){if(samples.size===recordedRoots.length)audioStatus('Grand piano ready');else loadPiano(ctx(false));}
+      else if(bankBuffers.has(instrument))audioStatus(voiceLabel(instrument)+' ready — '+(percussion[instrument]?'unpitched percussion. Each key plays the same sound.':'recorded sound.'));
+      else loadBank(ctx(false),instrument);
+      if(state.mode==='free')modeFree();
+    });
+    pedal?.addEventListener('change',()=>{if(!pedal.checked){sustained.forEach(id=>audio.stop(id));sustained.clear();}});
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    buildKeyboard();setupPointerPlaying();setupSoundControls();setupFullscreen();
+    // Construct in suspended state and decode ahead of the first touch. Audio only resumes on gesture.
+    try{const a=ctx(false);if(a)loadPiano(a);else audioStatus('Audio is unavailable on this browser.');}catch{audioStatus('Grand piano unavailable on this browser; basic tones will be used.');}
+    document.querySelectorAll('[data-kmode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.kmode)));
+    document.querySelectorAll('[data-movement-answer]').forEach(b=>b.addEventListener('click',()=>answerMovement(b.dataset.movementAnswer)));
+    document.querySelectorAll('[data-gap-answer]').forEach(b=>b.addEventListener('click',()=>answerGap(b.dataset.gapAnswer)));
+    document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',replayPair));
+    document.querySelector('#checkTriad')?.addEventListener('click',checkTriad);
+    document.querySelector('#clearTriad')?.addEventListener('click',modeTriad);
+    if(rangeMedia?.addEventListener)rangeMedia.addEventListener('change',buildKeyboard);else rangeMedia?.addListener?.(buildKeyboard);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();});
+    setMode('free');
+  });
+})();

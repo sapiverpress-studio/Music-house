@@ -1,4 +1,73 @@
-kip'],['E4','G4','skip']];state.pair=choices[Math.floor(Math.random()*choices.length)];cue(state.pair[0],.4,0);cue(state.pair[1],.4,.55);setFeedback('Listen: is that a step or a skip?');}
+sic-key white-key';b.dataset.note=note;
+      b.innerHTML=`<span>${labelFor(note)}</span>`;b.setAttribute('aria-label',`Play ${labelFor(note)}, octave ${note.slice(-1)}`);white.appendChild(b);
+    });
+    shell.appendChild(white);
+
+    blackKeys.forEach(([note,after])=>{
+      const afterIndex=naturals.indexOf(after);if(afterIndex<0||afterIndex>=naturals.length-1)return;
+      const b=document.createElement('button');b.type='button';b.className='music-key black-key';b.dataset.note=note;
+      b.innerHTML=`<span>${labelFor(note)}</span>`;b.setAttribute('aria-label',`Play ${labelFor(note)}, octave ${note.slice(-1)}`);
+      b.style.left=`${((afterIndex+1)/naturals.length)*100}%`;shell.appendChild(b);
+    });
+
+    shell.querySelectorAll('.music-key').forEach(b=>{
+      if(state.selected.includes(b.dataset.note))b.classList.add('selected');
+    });
+  }
+
+  function setupPointerPlaying(){
+    const shell=document.querySelector('#interactiveKeyboard');if(!shell)return;
+    shell.addEventListener('pointerdown',event=>{
+      const key=keyAtPoint(shell,event);if(!key)return;
+      event.preventDefault();activePointers.add(event.pointerId);shell.setPointerCapture?.(event.pointerId);
+      pressKey(event.pointerId,key);
+    });
+    shell.addEventListener('pointermove',event=>{
+      if(!activePointers.has(event.pointerId))return;
+      event.preventDefault();const key=keyAtPoint(shell,event);
+      if(key)pressKey(event.pointerId,key);else releaseHeld(event.pointerId);
+    });
+    const finish=(event,allowSustain)=>{activePointers.delete(event.pointerId);releaseHeld(event.pointerId,allowSustain);};
+    shell.addEventListener('pointerup',event=>finish(event,true));
+    shell.addEventListener('pointercancel',event=>finish(event,false));
+    shell.addEventListener('lostpointercapture',event=>finish(event,false));
+    shell.addEventListener('click',event=>{
+      const key=event.target.closest('.music-key');
+      if(key&&event.detail===0){cue(key.dataset.note,.55);handleKey(key.dataset.note,true);}
+    });
+  }
+
+  function setupFullscreen(){
+    const consoleEl=document.querySelector('.piano-console'),button=document.querySelector('#pianoFullscreen');
+    if(!consoleEl||!button)return;
+    const sync=active=>{
+      consoleEl.classList.toggle('immersive',active);
+      document.body.classList.toggle('keyboard-immersive',active);
+      button.setAttribute('aria-pressed',String(active));
+      button.textContent=active?'Exit full screen':'Full screen';
+    };
+    button.addEventListener('click',async()=>{
+      if(consoleEl.classList.contains('immersive')){
+        if(document.fullscreenElement===consoleEl){try{await document.exitFullscreen();}catch{}}
+        sync(false);return;
+      }
+      sync(true);
+      if(consoleEl.requestFullscreen){try{await consoleEl.requestFullscreen();}catch{/* Screen-filling layout remains available. */}}
+    });
+    document.addEventListener('fullscreenchange',()=>{
+      if(document.fullscreenElement===consoleEl)sync(true);
+      else if(consoleEl.classList.contains('immersive'))sync(false);
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&consoleEl.classList.contains('immersive')&&!document.fullscreenElement)sync(false);
+    });
+  }
+
+  function modeFree(){stopAll();state.mode='free';state.target=null;state.pair=null;state.selected=[];clearActive();setFeedback(percussion[instrument]?'Free play: tap any key to hear this unpitched percussion sound.':'Free play: press and hold any key to sustain its sound.');}
+  function modeFind(){stopAll();state.mode='find';state.selected=[];clearActive();newFind();}
+  function newFind(){state.target=lowerNaturals[Math.floor(Math.random()*7)];setFeedback(`Find ${labelFor(state.target)}. Press its key.`);}
+  function modeMovement(){stopAll();state.mode='movement';state.selected=[];clearActive();newMovement();}
+  function newMovement(){const choices=[['C4','D4','step'],['D4','E4','step'],['E4','F4','step'],['F4','G4','step'],['C4','E4','skip'],['D4','F4','skip'],['E4','G4','skip']];state.pair=choices[Math.floor(Math.random()*choices.length)];cue(state.pair[0],.4,0);cue(state.pair[1],.4,.55);setFeedback('Listen: is that a step or a skip?');}
   function modeGap(){stopAll();state.mode='gap';state.selected=[];clearActive();newGap();}
   function newGap(){const choices=[['E4','F4','semitone'],['B4','C5','semitone'],['C4','C#4','semitone'],['F4','F#4','semitone'],['C4','D4','tone'],['D4','E4','tone'],['F4','G4','tone'],['G4','A4','tone']];state.pair=choices[Math.floor(Math.random()*choices.length)];cue(state.pair[0],.4,0);cue(state.pair[1],.4,.55);setFeedback('Listen: is that gap a tone or a semitone?');}
   function modeTriad(){stopAll();state.mode='triad';state.selected=[];clearActive();setFeedback('Build the C-major tonic triad. Choose exactly three notes.');}
@@ -20,32 +89,7 @@ kip'],['E4','G4','skip']];state.pair=choices[Math.floor(Math.random()*choices.le
   function answerGap(answer){if(state.mode!=='gap'||!state.pair)return;const ok=answer===state.pair[2];setFeedback(ok?`Correct — that is a ${answer}.`:'Not quite. Listen again: tiny step or bigger whole-tone step?',ok);if(ok)setTimeout(newGap,1100);else{cue(state.pair[0],.4,0);cue(state.pair[1],.4,.55);}}
   function checkTriad(){const names=state.selected.map(labelFor).sort().join(', ');const ok=['C4','E4','G4'].every(n=>state.selected.includes(n))&&state.selected.length===3;if(ok){setFeedback('Yes — C, E and G are 1, 3 and 5: the C-major tonic triad.',true);cue('C4',.9,0);cue('E4',.9,.05);cue('G4',.9,.1);}else setFeedback(`You chose ${names||'no notes yet'}. The home chord needs C, E and G.`);}
   function replayPair(){if(state.pair){cue(state.pair[0],.4,0);cue(state.pair[1],.4,.55);}}
-  function setMode(mode){stopAll();document.querySelectorAll('[data-kmode]').forEach(b=>b.classList.toggle('active',b.dataset.kmode===mode));document.querySelectorAll('[data-mode-panel]').forEach(p=>p.hidden=p.dataset.modePanel!==mode);({free:modeFree,find:modeFind,movement:modeMovement,gap:modeGap,triad:modeTriad}[mode]||modeFree)();}
+  function setMode(mode){stopAll();const picker=document.querySelector('#instrumentSelect');if(mode!=='free'&&percussion[instrument]){instrument='grand';if(picker)picker.value='grand';const model=document.querySelector('#pianoModel');if(model)model.textContent='Acoustic Grand Piano';if(samples.size===recordedRoots.length)audioStatus('Grand piano ready');else loadPiano(ctx(false));}picker?.querySelectorAll('option').forEach(o=>{if(percussion[o.value])o.disabled=mode!=='free';});document.querySelectorAll('[data-kmode]').forEach(b=>b.classList.toggle('active',b.dataset.kmode===mode));document.querySelectorAll('[data-mode-panel]').forEach(p=>p.hidden=p.dataset.modePanel!==mode);({free:modeFree,find:modeFind,movement:modeMovement,gap:modeGap,triad:modeTriad}[mode]||modeFree)();}
   function setupSoundControls(){
     const slider=document.querySelector('#keyboardVolume'),label=document.querySelector('#keyboardVolumeValue'),pedal=document.querySelector('#sustainToggle');
-    if(slider){const saved=Number(localStorage.getItem('music-house-volume'));if(saved)slider.value=String(Math.round(saved*100));const show=()=>{label.textContent=`${Math.round(Number(slider.value))}%`;};show();audio.setVolume(Number(slider.value)/100);slider.addEventListener('input',()=>{show();audio.setVolume(Number(slider.value)/100);});}
-    const sound=document.querySelector('#instrumentSelect');
-    sound?.addEventListener('change',()=>{
-      stopAll();
-      instrument=Object.hasOwn(voices,sound.value)?sound.value:'grand';
-      const model=document.querySelector('#pianoModel');
-      if(model)model.textContent=voices[instrument]?.label||'Acoustic Grand Piano';
-      audioStatus(instrument==='grand'?(samples.size===recordedRoots.length?'Grand piano ready':'Loading grand piano sounds…'):voices[instrument].label+' ready');
-    });
-    pedal?.addEventListener('change',()=>{if(!pedal.checked){sustained.forEach(id=>audio.stop(id));sustained.clear();}});
-  }
-  document.addEventListener('DOMContentLoaded',()=>{
-    buildKeyboard();setupPointerPlaying();setupSoundControls();setupFullscreen();
-    // Construct in suspended state and decode ahead of the first touch. Audio only resumes on gesture.
-    try{const a=ctx(false);if(a)loadPiano(a);else audioStatus('Audio is unavailable on this browser.');}catch{audioStatus('Grand piano unavailable on this browser; basic tones will be used.');}
-    document.querySelectorAll('[data-kmode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.kmode)));
-    document.querySelectorAll('[data-movement-answer]').forEach(b=>b.addEventListener('click',()=>answerMovement(b.dataset.movementAnswer)));
-    document.querySelectorAll('[data-gap-answer]').forEach(b=>b.addEventListener('click',()=>answerGap(b.dataset.gapAnswer)));
-    document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',replayPair));
-    document.querySelector('#checkTriad')?.addEventListener('click',checkTriad);
-    document.querySelector('#clearTriad')?.addEventListener('click',modeTriad);
-    if(rangeMedia?.addEventListener)rangeMedia.addEventListener('change',buildKeyboard);else rangeMedia?.addListener?.(buildKeyboard);
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();});
-    setMode('free');
-  });
-})();
+    if(slider){const saved=Number(localStorage.getItem('music-house-volume'));if(saved)slide

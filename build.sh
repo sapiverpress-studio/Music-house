@@ -3,7 +3,7 @@ set -euo pipefail
 rm -rf dist
 mkdir -p dist/assets/art
 cp index.html explore.html grownups.html music-maker.html dist/
-cp -R lessons keyboard piano-samples dist/
+cp -R lessons keyboard piano-samples sound-bank dist/
 cp -R zoo-src/redesign dist/zoo
 cp -R story-games dist/music-stories
 cp -R rhythm-static dist/rhythm
